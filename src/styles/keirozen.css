@@ -1,0 +1,222 @@
+@import "tailwindcss";
+@import "./fonts.css";
+
+
+/* Scroll-driven fade-up, CSS only: browsers without view timelines and reduced-motion users just see the element. */
+@utility reveal {
+	@media (prefers-reduced-motion: no-preference) {
+		@supports (animation-timeline: view()) {
+			animation: reveal linear both;
+			animation-timeline: view();
+			animation-range: entry 0% cover 15%;
+		}
+	}
+}
+
+@keyframes reveal {
+	from {
+		opacity: 0;
+		transform: translateY(0.75rem);
+	}
+}
+
+/* Small caps label above a heading. Colour is the caller's: primary on light surfaces, lavande on night ones. */
+@utility eyebrow {
+	@apply font-heading text-sm font-bold tracking-widest uppercase;
+}
+
+/* Inline text link: the underline fades out on hover. Colour and weight are the caller's. */
+@utility link {
+	@apply underline underline-offset-4 transition-colors hover:decoration-transparent;
+}
+
+/* Gentle hover lift for content cards, only on devices that really hover. `--lift-from` keeps an already raised card's offset. */
+@utility lift {
+	@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+		transition: translate 300ms var(--ease-keirozen);
+
+		&:hover {
+			translate: 0 calc(var(--lift-from, 0rem) - 0.25rem);
+		}
+	}
+}
+
+@theme {
+	--animate-quote-sway: quote-sway 4s ease-in-out infinite;
+
+	@keyframes quote-sway {
+		50% {
+			translate: 0 var(--sway-distance, -10%);
+		}
+	}
+}
+
+/* Keirozen public site appearance, copied from keirozen-front (src/styles/starwind.css). */
+
+/* Brand palette, ported from the admin (assets/scss/abstracts/_colors.scss). */
+@theme {
+	--color-indigo: oklch(32.14% 0.146 304.67deg);
+	--color-amethyst: oklch(46.088% 0.1601 306.127deg);
+	--color-lavande: oklch(78.62% 0.1449 309.44deg);
+	--color-night: oklch(23.24% 0.1036 301.13deg);
+	--color-storm: oklch(43% 0.0808 303.32deg);
+	--color-cream: oklch(99.45% 0.0057 84.57deg);
+	--color-cream-border: color-mix(in oklch, var(--color-cream), black 10%);
+
+	--color-grey-50: white;
+	--color-grey-100: oklch(97.58% 0.0057 308.4deg);
+	--color-grey-200: oklch(94.11% 0.0156 306.41deg);
+	--color-grey-300: oklch(85.16% 0.0221 291.67deg);
+	--color-grey-400: oklch(74.55% 0.0363 298.31deg);
+	--color-grey-500: oklch(63.92% 0.0519 301.06deg);
+	--color-grey-600: oklch(53.42% 0.0656 302.11deg);
+	--color-grey-700: var(--color-storm);
+	--color-grey-800: oklch(32.81% 0.0944 302.92deg);
+
+	--color-sapphire: oklch(52.82% 0.1229 257.53deg);
+	--color-emerald: oklch(56.15% 0.114 153.92deg);
+	--color-gold: oklch(56.88% 0.1119 70.69deg);
+	--color-ruby: oklch(54.46% 0.1645 15.61deg);
+	--color-teal: oklch(62% 0.1 192deg);
+
+	--font-heading: Manrope, ui-sans-serif, system-ui, sans-serif;
+	--font-sans: Lato, ui-sans-serif, system-ui, sans-serif;
+
+	/* Admin type scale (assets/scss/abstracts/_variables.scss): 14 / 16 / 18 / 20. Nothing below 14px, except uppercase labels (xs, 12px). */
+	--text-xs: 0.75rem;
+	--text-xs--line-height: 1.5;
+	--text-sm: 0.875rem;
+	--text-sm--line-height: 1.5;
+	--text-base: 1rem;
+	--text-base--line-height: 1.6;
+	--text-lg: 1.125rem;
+	--text-lg--line-height: 1.5;
+	--text-xl: 1.25rem;
+	--text-xl--line-height: 1.5;
+
+	--shadow-down-300: 0 8px 16px 0
+		color-mix(in oklch, var(--color-night), transparent 85%);
+	--shadow-down-500: 0 24px 48px 0
+		color-mix(in oklch, var(--color-night), transparent 80%);
+
+	/*
+	 * Site elevations, on top of the admin scale above. Negative spread keeps them under the element instead of around it.
+	 * Dark surfaces: shadow-down-*. Violet or accent surfaces: glow. Light surfaces: soft. Bordered cream cards: none.
+	 */
+	--shadow-soft:
+		0 1px 2px color-mix(in oklch, var(--color-night), transparent 94%),
+		0 12px 32px -12px color-mix(in oklch, var(--color-night), transparent 80%);
+	--shadow-glow: 0 20px 40px -12px
+		color-mix(in oklch, var(--color-amethyst), transparent 40%);
+
+	--ease-keirozen: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@theme inline {
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-primary-hover: color-mix(in oklch, var(--primary), black 12.5%);
+	--color-inverse-hover: color-mix(in oklch, var(--color-grey-50), black 12.5%);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-success: var(--success);
+	--color-error: var(--error);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-outline: var(--outline);
+
+	/* Admin radius scale: 4 / 8 / 12 / 16px + pill. */
+	--radius-xs: 0.25rem;
+	--radius-sm: 0.5rem;
+	--radius-md: var(--radius);
+	--radius-lg: 1rem;
+	--radius-round: 100px;
+}
+
+:root {
+	--background: var(--color-grey-50);
+	--foreground: var(--color-night);
+	--card: var(--color-grey-50);
+	--primary: var(--color-indigo);
+	--primary-foreground: var(--color-cream);
+	--muted: var(--color-grey-100);
+	--muted-foreground: var(--color-grey-700);
+	--success: var(--color-emerald);
+	--error: var(--color-ruby);
+	--border: var(--color-grey-200);
+	--input: var(--color-grey-400);
+	--outline: var(--color-lavande);
+	--radius: 0.75rem;
+}
+
+/*
+ * The single focus style of the site. Unlayered on purpose: it wins over utilities and the forms plugin,
+ * so no component can opt out. `.focus-proxy` shows it for a visually hidden control it wraps (custom radios, switches).
+ */
+:focus-visible,
+.focus-proxy:has(:focus-visible) {
+	outline: 3px solid color-mix(in oklab, var(--color-outline) 70%, transparent);
+	outline-offset: 2px;
+}
+
+[aria-invalid="true"]:focus-visible {
+	outline-color: color-mix(in oklab, var(--color-error) 70%, transparent);
+}
+
+/* The forms plugin draws its own blue ring on focused fields. */
+:is(input, select, textarea):focus {
+	box-shadow: none;
+}
+
+@layer base {
+	* {
+		@apply border-border;
+	}
+	body {
+		@apply bg-background text-foreground font-sans text-base scheme-light;
+	}
+	/* Heading scale mirrors the admin (assets/scss/base/_base.scss). */
+	h1,
+	h2,
+	h3 {
+		@apply font-heading font-bold text-balance;
+	}
+	h1 {
+		@apply text-[2rem]/tight md:text-[2.5rem]/tight;
+	}
+	h2 {
+		@apply text-[1.75rem]/tight md:text-[2rem]/tight;
+	}
+	h3 {
+		@apply text-2xl/tight md:text-[1.75rem]/tight;
+	}
+	button {
+		@apply cursor-pointer;
+	}
+	/* Admin checkbox/radio (assets/scss/components/_form.scss): 4px radius, primary when checked. */
+	input[type="checkbox"],
+	input[type="radio"] {
+		@apply border-input text-primary transition-[background-color,border-color,outline-color];
+	}
+	/* Transparent at rest so focus fades the colour in. Utilities replacing `transition` must keep outline-color (transition-colors and transition-all do). */
+	:where(
+		a,
+		button,
+		input,
+		select,
+		textarea,
+		summary,
+		[tabindex],
+		.focus-proxy
+	) {
+		outline: 3px solid transparent;
+		outline-offset: 2px;
+		transition: outline-color 200ms var(--ease-keirozen);
+	}
+	input[type="checkbox"] {
+		@apply rounded-xs;
+	}
+}

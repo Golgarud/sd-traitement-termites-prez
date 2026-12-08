@@ -1,0 +1,149 @@
+---
+interface Props {
+	tone: "dark" | "light";
+}
+
+const { tone } = Astro.props;
+
+// The canvas reads its colours from CSS: `color` for most particles, `--particle-accent` for the brand ones.
+const tones = {
+	dark: "text-grey-50 opacity-70 [--particle-accent:var(--color-lavande)]",
+	light: "text-primary opacity-45 [--particle-accent:var(--color-amethyst)]",
+};
+---
+
+<canvas
+  data-particle-field
+  class:list={['absolute inset-0 size-full mask-[radial-gradient(ellipse_at_center,black,transparent_75%)]', tones[tone]]}
+>
+</canvas>
+
+<script>
+	const PARTICLE_COUNT = 100;
+	const MAX_SPEED = 0.03; // px per ms, about 0.5px per frame at 60 fps
+	const FADE_IN_DURATION = 1500;
+	const BASE_ALPHA = 0.5;
+	const TAU = Math.PI * 2;
+
+	interface Particle {
+		x: number;
+		y: number;
+		velocityX: number;
+		velocityY: number;
+		size: number;
+		angle: number;
+		spinSpeed: number;
+		opacity: number;
+		isLine: boolean;
+		isAccent: boolean;
+	}
+
+	const between = (min: number, max: number) =>
+		min + Math.random() * (max - min);
+	const signedBetween = (min: number, max: number) =>
+		(Math.random() < 0.5 ? -1 : 1) * between(min, max);
+
+	function startParticleField(canvas: HTMLCanvasElement) {
+		const context = canvas.getContext("2d");
+		if (!context) return;
+
+		const style = getComputedStyle(canvas);
+		const color = style.color;
+		const accentColor =
+			style.getPropertyValue("--particle-accent").trim() || color;
+		let width = 0;
+		let height = 0;
+
+		const spawn = (index: number): Particle => ({
+			x: Math.random() * width,
+			y: Math.random() * height,
+			velocityX: signedBetween(0.005, MAX_SPEED),
+			velocityY: signedBetween(0.005, MAX_SPEED),
+			size: between(4, 14),
+			angle: Math.random() * TAU,
+			spinSpeed: signedBetween(TAU / 7000, TAU / 1500),
+			opacity: 0,
+			isLine: index % 3 === 0,
+			isAccent: index % 6 === 0,
+		});
+
+		const resize = () => {
+			const ratio = window.devicePixelRatio;
+			width = canvas.clientWidth;
+			height = canvas.clientHeight;
+			canvas.width = width * ratio;
+			canvas.height = height * ratio;
+			context.setTransform(ratio, 0, 0, ratio, 0, 0);
+		};
+
+		resize();
+		const particles = Array.from({ length: PARTICLE_COUNT }, (_, index) => ({
+			...spawn(index),
+			opacity: 1,
+		}));
+
+		const isOutOfBounds = ({ x, y, size }: Particle) =>
+			x < -size || x > width + size || y < -size || y > height + size;
+
+		const move = (elapsed: number) => {
+			particles.forEach((particle, index) => {
+				particle.x += particle.velocityX * elapsed;
+				particle.y += particle.velocityY * elapsed;
+				particle.angle += particle.spinSpeed * elapsed;
+				particle.opacity = Math.min(
+					1,
+					particle.opacity + elapsed / FADE_IN_DURATION,
+				);
+				if (isOutOfBounds(particle)) particles[index] = spawn(index);
+			});
+		};
+
+		const draw = () => {
+			context.clearRect(0, 0, width, height);
+			context.lineWidth = 1.5;
+			for (const particle of particles) {
+				context.globalAlpha =
+					particle.opacity * (particle.isAccent ? 1 : BASE_ALPHA);
+				context.strokeStyle = particle.isAccent ? accentColor : color;
+				context.beginPath();
+				if (particle.isLine) {
+					const halfX = (Math.cos(particle.angle) * particle.size) / 2;
+					const halfY = (Math.sin(particle.angle) * particle.size) / 2;
+					context.moveTo(particle.x - halfX, particle.y - halfY);
+					context.lineTo(particle.x + halfX, particle.y + halfY);
+				} else {
+					context.arc(particle.x, particle.y, particle.size / 2, 0, TAU);
+				}
+				context.stroke();
+			}
+		};
+
+		new ResizeObserver(() => {
+			resize();
+			draw();
+		}).observe(canvas);
+
+		if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+		let frameId = 0;
+		let previousTime = 0;
+		const frame = (time: number) => {
+			// Capped so a backgrounded tab does not teleport every particle on return.
+			move(Math.min(time - previousTime, 50));
+			previousTime = time;
+			draw();
+			frameId = requestAnimationFrame(frame);
+		};
+
+		new IntersectionObserver(([entry]) => {
+			cancelAnimationFrame(frameId);
+			if (!entry?.isIntersecting) return;
+			previousTime = performance.now();
+			frameId = requestAnimationFrame(frame);
+		}).observe(canvas);
+	}
+
+	document
+		.querySelectorAll<HTMLCanvasElement>("canvas[data-particle-field]")
+		.forEach(startParticleField);
+</script>

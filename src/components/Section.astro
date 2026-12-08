@@ -1,0 +1,27 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Container from "./Container.astro";
+
+interface Props extends HTMLAttributes<"section"> {
+	containerSize?: "narrow" | "default";
+	tone?: "default" | "night";
+}
+
+const {
+	containerSize = "default",
+	tone = "default",
+	class: className,
+	...rest
+} = Astro.props;
+
+const tones = {
+	default: "bg-background text-foreground",
+	night: "bg-night text-grey-100",
+};
+---
+
+<section class:list={['py-16 sm:py-24', tones[tone], className]} {...rest}>
+  <Container size={containerSize}>
+    <slot />
+  </Container>
+</section>

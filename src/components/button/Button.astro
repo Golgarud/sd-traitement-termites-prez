@@ -1,0 +1,12 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import type { VariantProps } from "tailwind-variants";
+import { button } from "./variants";
+
+// Link-only version of the Keirozen (Starwind) button: the presentation has no forms.
+interface Props extends HTMLAttributes<"a">, VariantProps<typeof button> {}
+
+const { variant, class: className, ...rest } = Astro.props;
+---
+
+<a class={button({ variant, class: className })} {...rest}><slot /></a>

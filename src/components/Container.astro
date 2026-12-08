@@ -1,0 +1,18 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+	size?: "narrow" | "default";
+}
+
+const { size = "default", class: className, ...rest } = Astro.props;
+
+const widths = {
+	narrow: "max-w-3xl",
+	default: "max-w-7xl min-[1921px]:max-w-[1440px]",
+};
+---
+
+<div class:list={['mx-auto w-full px-4 sm:px-6 lg:px-8', widths[size], className]} {...rest}>
+  <slot />
+</div>

@@ -1,0 +1,61 @@
+---
+import ParticleField from "./ParticleField.astro";
+
+interface Props {
+	class?: string;
+	/** "dark" for night surfaces, "light" for white ones. */
+	tone?: "dark" | "light";
+	withParticles?: boolean;
+}
+
+const { class: className, tone = "dark", withParticles = false } = Astro.props;
+
+const tones = {
+	dark: {
+		dots: "bg-[radial-gradient(var(--color-grey-50)_1px,transparent_1px)] opacity-15",
+		primaryGlow: "bg-amethyst/75",
+		secondaryGlow: "bg-lavande/35",
+	},
+	light: {
+		dots: "bg-[radial-gradient(var(--color-primary)_1px,transparent_1px)] opacity-15",
+		primaryGlow: "bg-lavande/50",
+		secondaryGlow: "bg-amethyst/20",
+	},
+};
+---
+
+<!-- Decorative layer: the parent needs `relative isolate overflow-hidden`. -->
+<div class:list={['pointer-events-none absolute inset-0 -z-10', className]} aria-hidden="true">
+  <div
+    class:list={[
+      'absolute -top-1/4 left-1/4 size-[60%] animate-[glow-breathe_14s_ease-in-out_infinite] rounded-full blur-[120px] motion-reduce:animate-none',
+      tones[tone].primaryGlow,
+    ]}
+  >
+  </div>
+  <div
+    class:list={[
+      'absolute right-0 bottom-0 size-[40%] animate-[glow-breathe_18s_ease-in-out_-6s_infinite] rounded-full blur-[120px] motion-reduce:animate-none',
+      tones[tone].secondaryGlow,
+    ]}
+  >
+  </div>
+  <!-- Above the glows, otherwise the stronger mist swallows the dots. -->
+  <div
+    class:list={[
+      'absolute inset-0 bg-size-[24px_24px] mask-[radial-gradient(ellipse_at_center,black,transparent_90%)]',
+      tones[tone].dots,
+    ]}
+  >
+  </div>
+  {withParticles && <ParticleField tone={tone} />}
+</div>
+
+<style>
+  @keyframes glow-breathe {
+    50% {
+      opacity: 0.5;
+      transform: translate(8%, 10%) scale(1.25);
+    }
+  }
+</style>

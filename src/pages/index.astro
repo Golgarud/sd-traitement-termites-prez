@@ -1,0 +1,372 @@
+---
+import { Icon } from "astro-icon/components";
+import Badge from "@/components/Badge.astro";
+import { Button } from "@/components/button";
+import Compare from "@/components/Compare.astro";
+import Container from "@/components/Container.astro";
+import GlowBackdrop from "@/components/GlowBackdrop.astro";
+import Score from "@/components/Score.astro";
+import Section from "@/components/Section.astro";
+import {
+	content,
+	correctionExamples,
+	homeHtmlKiB,
+	homeScripts,
+	nextSteps,
+	novelties,
+	SITE_URL,
+	stack,
+	w3c,
+} from "@/data/facts";
+import lighthouse from "@/data/lighthouse.json";
+import Layout from "@/layouts/Layout.astro";
+
+const nf = new Intl.NumberFormat("fr-FR");
+const n = (value: number) => nf.format(value);
+const mo = (kib: number) =>
+	kib >= 1000 ? `${nf.format(Math.round(kib / 102.4) / 10)} Mo` : `${n(kib)} Ko`;
+
+const home = lighthouse.pages[0];
+
+const kpis = [
+	{ label: "Performance mobile de l’accueil", before: `${home.before.performance}`, after: `${home.after.performance}`, unit: "/100" },
+	{ label: "Accessibilité de l’accueil", before: `${home.before.accessibility}`, after: `${home.after.accessibility}`, unit: "/100" },
+	{ label: "Erreurs de code HTML (W3C)", before: n(w3c.before.errors), after: n(w3c.after.errors), unit: "" },
+	{ label: "Poids de l’accueil", before: mo(home.before.weightKiB), after: mo(home.after.weightKiB), unit: "" },
+];
+
+const categories = [
+	{ key: "performance", label: "Performance" },
+	{ key: "accessibility", label: "Accessibilité" },
+	{ key: "bestPractices", label: "Bonnes pratiques" },
+	{ key: "seo", label: "Référencement" },
+] as const;
+
+const nav = [
+	{ href: "#apercu", label: "Aperçu" },
+	{ href: "#performance", label: "Performance" },
+	{ href: "#technique", label: "Technique" },
+	{ href: "#contenu", label: "Contenu" },
+	{ href: "#suite", label: "La suite" },
+];
+---
+
+<Layout
+  title="SD Traitement Termites · Avant / après la refonte"
+  description="Présentation de la refonte du site de SD Traitement Termites : ancien site WordPress et nouveau site, chiffres à l’appui."
+>
+  <header slot="header" class="fixed inset-x-0 top-2 z-50">
+    <Container>
+      <div class="bg-background/70 flex h-16 items-center gap-4 rounded-md border ps-6 pe-3 shadow-soft backdrop-blur-md backdrop-saturate-150">
+        <a href="#intro" class="font-heading flex-1 font-bold">
+          SD Traitement Termites <span class="text-primary">· Avant / après</span>
+        </a>
+        <nav aria-label="Sections de la présentation" class="hidden items-center gap-6 lg:flex">
+          {nav.map((item) => <a href={item.href} class="hover:text-primary transition-colors">{item.label}</a>)}
+        </nav>
+        <Button href={SITE_URL} variant="outline" class="hidden h-10 px-4 text-sm sm:inline-flex" target="_blank" rel="noopener">
+          Ancien site <Icon name="ph:arrow-up-right" aria-hidden="true" />
+        </Button>
+      </div>
+    </Container>
+  </header>
+
+  <!-- Intro -->
+  <section id="intro" class="bg-night text-grey-100 relative isolate overflow-hidden pt-36 pb-20 sm:pt-44 sm:pb-28">
+    <GlowBackdrop withParticles />
+    <Container>
+      <Badge tone="reversed">Refonte du site · décembre 2026</Badge>
+      <h1 class="text-grey-50 mt-4 max-w-3xl text-[2.5rem]/tight md:text-[3.5rem]/tight">
+        Le même site, <span class="text-lavande">en plus rapide, plus propre et à vous.</span>
+      </h1>
+      <p class="mt-6 max-w-2xl text-lg">
+        L’ancien site WordPress, bloqué chez l’ancienne agence, a été archivé page par page puis reconstruit :
+        tout le contenu est conservé, les adresses des pages aussi. Voici ce qui a changé, chiffres à l’appui.
+      </p>
+
+      <dl class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          kpis.map((kpi) => (
+            <div class="reveal rounded-lg border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
+              <dt class="text-sm">{kpi.label}</dt>
+              <dd class="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span class="text-grey-400 text-lg line-through decoration-1">{kpi.before}</span>
+                <Icon name="ph:arrow-right" class="text-lavande size-4 self-center" aria-label="devient" />
+                <span class="font-heading text-grey-50 text-[2rem]/none font-bold">
+                  {kpi.after}
+                  <span class="text-grey-400 text-base font-normal">{kpi.unit}</span>
+                </span>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </Container>
+  </section>
+
+  <!-- Visual before / after -->
+  <Section id="apercu" class="scroll-mt-20">
+    <div class="max-w-3xl">
+      <p class="eyebrow text-primary">Aperçu</p>
+      <h2 class="mt-2">La page d’accueil, avant et après</h2>
+      <p class="text-muted-foreground mt-4 text-lg">
+        Faites glisser le curseur pour comparer. Mêmes textes, mêmes photos, même logo : la mise en page est
+        plus claire et l’appel à l’action « Demander un devis gratuit » passe au premier plan.
+      </p>
+    </div>
+
+    <Compare
+      class="reveal mt-10"
+      before="/shots/avant-desktop.webp"
+      after="/shots/apres-desktop.webp"
+      alt="page d’accueil sur un écran d’ordinateur"
+      width={1440}
+      height={900}
+    />
+
+    <div class="mt-16 grid items-center gap-10 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-16">
+      <Compare
+        class="reveal mx-auto w-full max-w-88"
+        before="/shots/avant-mobile.webp"
+        after="/shots/apres-mobile.webp"
+        alt="page d’accueil sur un téléphone"
+        width={780}
+        height={1688}
+      />
+      <div>
+        <h3>Sur téléphone</h3>
+        <ul class="mt-6 space-y-5">
+          <li class="flex gap-4">
+            <Icon name="ph:cookie" class="text-primary mt-0.5 size-6 shrink-0" aria-hidden="true" />
+            <p><strong>Plus de bandeau cookies.</strong> L’ancien site chargeait des outils Google (statistiques, reCAPTCHA) qui obligeaient à demander l’accord du visiteur avant même qu’il voie le contenu. Le nouveau site n’en charge aucun.</p>
+          </li>
+          <li class="flex gap-4">
+            <Icon name="ph:phone" class="text-primary mt-0.5 size-6 shrink-0" aria-hidden="true" />
+            <p><strong>Appeler en un geste.</strong> Une barre « Appeler / Devis gratuit » reste en bas de l’écran pendant toute la visite.</p>
+          </li>
+          <li class="flex gap-4">
+            <Icon name="ph:seal-check" class="text-primary mt-0.5 size-6 shrink-0" aria-hidden="true" />
+            <p><strong>La confiance dès l’accueil.</strong> La note Google, les années d’expérience, les agences et la garantie sont visibles sans chercher.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Lighthouse -->
+  <Section id="performance" class="bg-grey-100 scroll-mt-20">
+    <div class="max-w-3xl">
+      <p class="eyebrow text-primary">Performance et accessibilité</p>
+      <h2 class="mt-2">Les scores Google Lighthouse</h2>
+      <p class="text-muted-foreground mt-4 text-lg">
+        Lighthouse est l’outil de Google qui note un site sur 100 dans quatre domaines, ici sur téléphone.
+        Le nouveau site obtient 98 à 100 partout.
+      </p>
+    </div>
+
+    <div class="reveal mt-10 overflow-x-auto rounded-lg border bg-white shadow-soft">
+      <table class="w-full min-w-3xl text-left">
+        <caption class="sr-only">Scores Lighthouse sur mobile, ancien site puis nouveau site, pour cinq pages</caption>
+        <thead class="border-b">
+          <tr>
+            <th scope="col" class="p-4 ps-6 font-heading">Page</th>
+            {categories.map((c) => <th scope="col" class="font-heading p-4">{c.label}</th>)}
+          </tr>
+        </thead>
+        <tbody class="divide-y">
+          {
+            lighthouse.pages.map((page) => (
+              <tr>
+                <th scope="row" class="p-4 ps-6 font-bold">{page.label}</th>
+                {categories.map((c) => (
+                  <td class="p-4">
+                    <span class="flex items-center gap-2">
+                      <Score value={page.before[c.key]} />
+                      <Icon name="ph:arrow-right" class="text-grey-400 size-4" aria-label="devient" />
+                      <Score value={page.after[c.key]} />
+                    </span>
+                  </td>
+                ))}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mt-10 grid gap-6 md:grid-cols-3">
+      <div class="reveal lift rounded-lg border bg-white p-6 shadow-soft">
+        <Icon name="ph:lightning" class="text-primary size-8" aria-hidden="true" />
+        <p class="font-heading mt-4 text-[2rem]/none font-bold">{n(home.before.lcp)} s → {n(home.after.lcp)} s</p>
+        <p class="text-muted-foreground mt-2">Temps d’affichage de l’image principale de l’accueil sur un téléphone en 4G.</p>
+      </div>
+      <div class="reveal lift rounded-lg border bg-white p-6 shadow-soft">
+        <Icon name="ph:plug" class="text-primary size-8" aria-hidden="true" />
+        <p class="font-heading mt-4 text-[2rem]/none font-bold">{home.before.requests} → {home.after.requests}</p>
+        <p class="text-muted-foreground mt-2">Fichiers téléchargés pour afficher l’accueil, dont {home.before.thirdPartyRequests} venant de services tiers avant, aucun après.</p>
+      </div>
+      <div class="reveal lift rounded-lg border bg-white p-6 shadow-soft">
+        <Icon name="ph:person-arms-spread" class="text-primary size-8" aria-hidden="true" />
+        <p class="font-heading mt-4 text-[2rem]/none font-bold">100/100</p>
+        <p class="text-muted-foreground mt-2">Accessibilité sur toutes les pages testées : contrastes, libellés des boutons et des champs, navigation au clavier.</p>
+      </div>
+    </div>
+
+    <p class="text-muted-foreground mt-8 max-w-3xl text-sm">
+      Sur les pages intérieures, l’ancien site avait déjà de bons scores de vitesse : son extension de cache retardait
+      le chargement de ses scripts jusqu’au premier geste du visiteur. Mesures du {lighthouse.date.split("-").reverse().join("/")}, {lighthouse.tool} ;
+      l’ancien site mesuré en ligne, le nouveau avant sa mise en ligne. Les chiffres seront remesurés après la bascule.
+    </p>
+  </Section>
+
+  <!-- Under the hood -->
+  <Section id="technique" class="scroll-mt-20">
+    <div class="max-w-3xl">
+      <p class="eyebrow text-primary">Sous le capot</p>
+      <h2 class="mt-2">Moins de pièces, moins de risques</h2>
+      <p class="text-muted-foreground mt-4 text-lg">
+        Un site WordPress assemble chaque page à la demande avec une base de données et des extensions à tenir à jour.
+        Le nouveau site est fait de pages prêtes à l’emploi : beaucoup moins de prise pour les pirates, et plus d’extensions à mettre à jour chaque mois.
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-6 lg:grid-cols-2">
+      <div class="reveal rounded-lg border bg-grey-100 p-8">
+        <Badge>Avant · {stack.before.name}</Badge>
+        <ul class="mt-6 space-y-3">
+          {stack.before.parts.map((part) => (
+            <li class="flex gap-3"><Icon name="ph:puzzle-piece" class="text-grey-500 mt-0.5 size-5 shrink-0" aria-hidden="true" />{part}</li>
+          ))}
+        </ul>
+      </div>
+      <div class="reveal bg-night text-grey-100 shadow-glow relative isolate overflow-hidden rounded-lg p-8">
+        <GlowBackdrop />
+        <Badge tone="reversed">Après · {stack.after.name}</Badge>
+        <ul class="mt-6 space-y-3">
+          {stack.after.parts.map((part) => (
+            <li class="flex gap-3"><Icon name="ph:check-circle" class="text-lavande mt-0.5 size-5 shrink-0" aria-hidden="true" />{part}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <dl class="mt-10 grid gap-6 sm:grid-cols-3">
+      <div class="reveal rounded-lg border p-6">
+        <dt class="text-muted-foreground">Erreurs de code (validateur W3C)</dt>
+        <dd class="font-heading mt-2 text-[2rem]/tight font-bold">{n(w3c.before.errors)} → {w3c.after.errors}</dd>
+        <dd class="text-muted-foreground mt-1 text-sm">sur les {w3c.before.pages} pages de l’ancien site, puis les {w3c.after.pages} du nouveau</dd>
+      </div>
+      <div class="reveal rounded-lg border p-6">
+        <dt class="text-muted-foreground">Code HTML de l’accueil</dt>
+        <dd class="font-heading mt-2 text-[2rem]/tight font-bold">{n(homeHtmlKiB.before)} Ko → {homeHtmlKiB.after} Ko</dd>
+        <dd class="text-muted-foreground mt-1 text-sm">dix fois moins de code à télécharger et à lire pour le navigateur</dd>
+      </div>
+      <div class="reveal rounded-lg border p-6">
+        <dt class="text-muted-foreground">Fichiers de scripts sur l’accueil</dt>
+        <dd class="font-heading mt-2 text-[2rem]/tight font-bold">{homeScripts.before} → {homeScripts.after}</dd>
+        <dd class="text-muted-foreground mt-1 text-sm">les quelques lignes utiles sont intégrées à la page</dd>
+      </div>
+    </dl>
+  </Section>
+
+  <!-- Content -->
+  <Section id="contenu" class="bg-grey-100 scroll-mt-20">
+    <div class="max-w-3xl">
+      <p class="eyebrow text-primary">Contenu</p>
+      <h2 class="mt-2">Tout le contenu repris, et relu</h2>
+      <p class="text-muted-foreground mt-4 text-lg">
+        Pages, articles, avis et images ont été récupérés depuis l’ancien site. Chaque adresse est conservée à
+        l’identique, pour garder le référencement acquis.
+      </p>
+    </div>
+
+    <dl class="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
+      {
+        [
+          [content.pages, "pages"],
+          [content.posts, "articles de blog"],
+          [content.urlsKept, "adresses de pages, toutes conservées"],
+          [content.corrections, "fautes corrigées"],
+        ].map(([value, label]) => (
+          <div class="reveal flex flex-col-reverse rounded-lg border bg-white p-6 shadow-soft">
+            <dt class="text-muted-foreground mt-2">{label}</dt>
+            <dd class="font-heading text-primary text-[2.5rem]/none font-bold">{value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+
+    <h3 class="mt-16">Quelques corrections</h3>
+    <p class="text-muted-foreground mt-3 max-w-3xl">
+      {content.corrections} fautes d’orthographe, d’accord et de grammaire corrigées dans {content.correctedFiles} pages,
+      sans toucher au style. {content.flagged} passages qui semblent faux sur le fond ne sont pas modifiés : ils attendent votre validation.
+    </p>
+    <ul class="mt-8 grid gap-4 lg:grid-cols-2">
+      {
+        correctionExamples.map((ex) => (
+          <li class="reveal rounded-lg border bg-white p-6 shadow-soft">
+            <p class="eyebrow text-primary text-xs">{ex.why}</p>
+            <p class="mt-3 flex gap-3">
+              <Icon name="ph:x-circle" class="text-ruby mt-0.5 size-5 shrink-0" aria-label="Avant" />
+              <span class="text-muted-foreground line-through decoration-ruby/60">{ex.before}</span>
+            </p>
+            <p class="mt-2 flex gap-3">
+              <Icon name="ph:check-circle" class="text-emerald mt-0.5 size-5 shrink-0" aria-label="Après" />
+              <span class="font-bold">{ex.after}</span>
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <!-- What's new -->
+  <Section id="nouveautes" class="scroll-mt-20">
+    <div class="max-w-3xl">
+      <p class="eyebrow text-primary">Nouveautés</p>
+      <h2 class="mt-2">Ce que le visiteur gagne</h2>
+    </div>
+    <ul class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        novelties.map((item) => (
+          <li class="reveal lift rounded-lg border p-6 shadow-soft">
+            <span class="bg-primary/10 text-primary flex size-12 items-center justify-center rounded-md">
+              <Icon name={item.icon} class="size-6" aria-hidden="true" />
+            </span>
+            <h3 class="mt-5 text-xl/tight md:text-xl/tight">{item.title}</h3>
+            <p class="text-muted-foreground mt-2">{item.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <!-- Next steps -->
+  <Section id="suite" class="scroll-mt-20 pt-0!">
+    <div class="reveal bg-night shadow-glow text-grey-100 relative isolate overflow-hidden rounded-lg px-6 py-16 sm:px-12 sm:py-20">
+      <GlowBackdrop />
+      <Badge tone="reversed">La suite</Badge>
+      <h2 class="text-grey-50 mt-3">Avant la mise en ligne</h2>
+      <ol class="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
+        {
+          nextSteps.map((step, i) => (
+            <li class="flex gap-4">
+              <span class="font-heading text-lavande flex size-10 shrink-0 items-center justify-center rounded-round border border-white/20 font-bold">{i + 1}</span>
+              <div>
+                <p class="font-heading text-grey-50 font-bold">{step.title}</p>
+                <p class="mt-1">{step.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </Section>
+
+  <footer class="border-t py-8">
+    <Container class="text-muted-foreground flex flex-wrap justify-between gap-4 text-sm">
+      <p>Présentation préparée par <a href="https://keir.fr/" class="link text-primary font-bold">Keir</a>, webmaster de SD Traitement Termites.</p>
+      <p>Chiffres mesurés le {lighthouse.date.split("-").reverse().join("/")}.</p>
+    </Container>
+  </footer>
+</Layout>
