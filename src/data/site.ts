@@ -1,6 +1,7 @@
-// Address of the new website, once it is online. Linked at the bottom of the "Première proposition"
-// page; until then that page shows "Lien bientôt disponible".
-export const PROPOSAL_URL: string | null = null;
+// Address of the new website (preview, token-gated like this presentation). Linked at the bottom of the
+// "Première proposition" page with the token appended; null shows "Lien bientôt disponible" instead.
+export const PROPOSAL_URL: string | null =
+	"https://sd-termites-site.rozenkier.com/";
 
 export const NAV = [
 	{ href: "/", label: "Pourquoi Keir" },

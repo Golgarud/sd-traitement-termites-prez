@@ -1,4 +1,5 @@
 ---
+import { ACCESS_TOKEN } from "astro:env/server";
 import { Icon } from "astro-icon/components";
 import Badge from "@/components/Badge.astro";
 import { Button } from "@/components/button";
@@ -9,6 +10,9 @@ import Section from "@/components/Section.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
 import { PROPOSAL_URL } from "@/data/site";
 import Layout from "@/layouts/Layout.astro";
+
+// The new site asks for the same token: whoever sees this page gets in through the link, without typing it again.
+const proposalHref = PROPOSAL_URL && `${PROPOSAL_URL}?token=${ACCESS_TOKEN}`;
 ---
 
 <Layout
@@ -120,8 +124,8 @@ import Layout from "@/layouts/Layout.astro";
       <h2 class="text-grey-50">Découvrir le nouveau site</h2>
       <p class="mt-4 max-w-2xl text-lg">Toutes les pages, en ligne, telles qu’elles seront après la bascule.</p>
       {
-        PROPOSAL_URL ? (
-          <Button href={PROPOSAL_URL} variant="inverse" class="mt-8" target="_blank" rel="noopener">
+        proposalHref ? (
+          <Button href={proposalHref} variant="inverse" class="mt-8" target="_blank" rel="noopener noreferrer">
             Voir le nouveau site <Icon name="ph:arrow-up-right" aria-hidden="true" />
           </Button>
         ) : (
