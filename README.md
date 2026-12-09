@@ -32,7 +32,9 @@ Même fonctionnement que `bbm-assistant-ia` : chaque page est rendue par le serv
 
 ## Publication
 
-Comme `bbm-assistant-ia` : conteneur Docker sur le VPS (`/opt/sd-termites`, port local 4332), derrière Apache pour `sd-termites.rozenkier.com` (`deploy/`). `bun run deploy` construit le site, l’envoie et redémarre le conteneur ; la première fois, il copie aussi `.env` et installe le site Apache, puis indique la commande `certbot` à lancer une fois le DNS en place.
+Comme `bbm-assistant-ia`, sans Docker : Node (installé depuis nodejs.org dans `/opt/node`) fait tourner le site sur le VPS comme service systemd `sd-termites` (`deploy/sd-termites.service`, port local 4332, utilisateur jetable, système en lecture seule), derrière Apache pour `sd-termites.rozenkier.com` (`deploy/apache.conf`).
+
+`bun run deploy` construit le site, installe ici ses dépendances de production pour Linux (`.release/`), envoie le tout dans `/opt/sd-termites/release` et redémarre le service. Si la nouvelle version ne répond pas sous 15 s, la précédente est remise en place. La première fois, il copie aussi `.env` et installe le site Apache, puis indique la commande `certbot` à lancer une fois le DNS en place. Journaux : `journalctl -u sd-termites`.
 
 ## Données
 

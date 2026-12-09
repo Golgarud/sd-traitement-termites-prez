@@ -35,3 +35,7 @@ pnpm-debug.log*
 # Environment
 .env.*
 !.env.example
+
+# deploy staging (scripts/deploy.mjs)
+.release/
+*-release.tgz

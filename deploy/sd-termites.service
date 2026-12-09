@@ -1,0 +1,41 @@
+# /etc/systemd/system/sd-termites.service: the presentation, run by Node on 127.0.0.1:4332, reachable
+# only from the machine itself (Apache proxies sd-termites.rozenkier.com to it, see apache.conf).
+# Installed, enabled and restarted by scripts/deploy.mjs. The access token lives in .env, next to
+# the release, written once and never uploaded again.
+[Unit]
+Description=sd-termites.rozenkier.com (Astro presentation, Node)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/sd-termites/release
+EnvironmentFile=/opt/sd-termites/.env
+Environment=NODE_ENV=production HOST=127.0.0.1 PORT=4332
+ExecStart=/usr/local/bin/node dist/server/entry.mjs
+Restart=always
+RestartSec=2
+
+# Its own throwaway user, nothing to write, no extra powers, the rest of the system out of reach
+DynamicUser=yes
+UMask=0077
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target
