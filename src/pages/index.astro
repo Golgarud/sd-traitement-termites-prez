@@ -7,7 +7,6 @@ import Container from "@/components/Container.astro";
 import GlowBackdrop from "@/components/GlowBackdrop.astro";
 import Logo from "@/components/Logo.astro";
 import Section from "@/components/Section.astro";
-import SiteFooter from "@/components/SiteFooter.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
 import { content, w3c } from "@/data/facts";
 import lighthouse from "@/data/lighthouse.json";
@@ -104,13 +103,17 @@ const steps = [
     <GlowBackdrop withParticles glows={false} />
     <Container class="flex flex-col items-center text-center">
       <div class="flex flex-col items-center justify-center gap-6 md:flex-row md:gap-10 lg:gap-14">
-        <span class="flex size-44 items-center justify-center rounded-full bg-white shadow-xl md:size-48 lg:size-60">
+        <span data-animate="from-left" class="flex size-44 items-center justify-center rounded-full bg-white shadow-xl md:size-48 lg:size-60">
           <img src={clientLogo.src} alt="SD Traitement Termites" width={clientLogo.width} height={clientLogo.height} class="h-[72%] w-auto" />
         </span>
-        <Icon name="ph:x" class="text-grey-50 size-8 shrink-0 lg:size-10" aria-hidden="true" />
-        <Logo background="dark" class="h-24 w-auto md:h-28 lg:h-36" />
+        <span data-animate="zoom" style="--delay: 450ms" class="flex">
+          <Icon name="ph:x" class="text-grey-50 size-8 shrink-0 lg:size-10" aria-hidden="true" />
+        </span>
+        <span data-animate="from-right" style="--delay: 150ms" class="flex">
+          <Logo background="dark" class="h-24 w-auto md:h-28 lg:h-36" />
+        </span>
       </div>
-      <div class="mt-14 flex flex-wrap justify-center gap-3">
+      <div data-animate="up" style="--delay: 650ms" class="mt-14 flex flex-wrap justify-center gap-3">
         <Button href="#pourquoi" variant="inverse-outline">
           Pourquoi Keir <Icon name="ph:arrow-down" aria-hidden="true" />
         </Button>
@@ -201,5 +204,4 @@ const steps = [
     </div>
   </Section>
 
-  <SiteFooter />
 </Layout>

@@ -1,6 +1,6 @@
 ---
 import { Icon } from "astro-icon/components";
-import { NAV, PROPOSAL_URL } from "@/data/site";
+import { NAV, PROPOSAL_PAGE } from "@/data/site";
 import { Button } from "./button";
 import Container from "./Container.astro";
 import Logo from "./Logo.astro";
@@ -32,17 +32,13 @@ const isCurrent = (href: string) => path === (href.replace(/\/$/, "") || "/");
         }
       </nav>
 
-      {
-        PROPOSAL_URL ? (
-          <Button href={PROPOSAL_URL} class="hidden h-10 px-4 text-sm lg:inline-flex" target="_blank" rel="noopener">
-            Première proposition <Icon name="ph:arrow-up-right" aria-hidden="true" />
-          </Button>
-        ) : (
-          <span class="text-muted-foreground hidden h-10 items-center gap-2 rounded-sm border border-dashed px-4 text-sm font-bold lg:inline-flex">
-            Première proposition <span class="text-xs font-normal">· bientôt en ligne</span>
-          </span>
-        )
-      }
+      <Button
+        href={PROPOSAL_PAGE.href}
+        aria-current={isCurrent(PROPOSAL_PAGE.href) ? "page" : undefined}
+        class="hidden h-10 px-4 text-sm lg:inline-flex"
+      >
+        {PROPOSAL_PAGE.label}
+      </Button>
 
       <!-- Mobile and tablet menu: a disclosure, no script needed. -->
       <details class="group lg:hidden">
@@ -67,17 +63,13 @@ const isCurrent = (href: string) => path === (href.replace(/\/$/, "") || "/");
               ))
             }
             <li>
-              {
-                PROPOSAL_URL ? (
-                  <a href={PROPOSAL_URL} target="_blank" rel="noopener" class="hover:bg-primary/5 text-primary flex items-center gap-2 rounded-sm px-4 py-3 font-bold">
-                    Première proposition <Icon name="ph:arrow-up-right" class="size-4" aria-hidden="true" />
-                  </a>
-                ) : (
-                  <span class="text-muted-foreground block px-4 py-3">
-                    Première proposition <span class="text-xs">· bientôt en ligne</span>
-                  </span>
-                )
-              }
+              <a
+                href={PROPOSAL_PAGE.href}
+                aria-current={isCurrent(PROPOSAL_PAGE.href) ? "page" : undefined}
+                class="hover:bg-primary/5 text-primary block rounded-sm px-4 py-3 font-bold"
+              >
+                {PROPOSAL_PAGE.label}
+              </a>
             </li>
           </ul>
         </nav>

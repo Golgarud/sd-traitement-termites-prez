@@ -10,7 +10,12 @@ interface Props {
 	glows?: boolean;
 }
 
-const { class: className, tone = "dark", withParticles = false, glows = true } = Astro.props;
+const {
+	class: className,
+	tone = "dark",
+	withParticles = false,
+	glows = true,
+} = Astro.props;
 
 const tones = {
 	dark: {

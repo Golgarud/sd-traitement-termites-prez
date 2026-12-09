@@ -2,12 +2,10 @@
 import { Icon } from "astro-icon/components";
 import Badge from "@/components/Badge.astro";
 import { Button } from "@/components/button";
-import Compare from "@/components/Compare.astro";
 import Container from "@/components/Container.astro";
 import GlowBackdrop from "@/components/GlowBackdrop.astro";
 import Score from "@/components/Score.astro";
 import Section from "@/components/Section.astro";
-import SiteFooter from "@/components/SiteFooter.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
 import {
 	content,
@@ -32,10 +30,30 @@ const measuredOn = lighthouse.date.split("-").reverse().join("/");
 const home = lighthouse.pages[0];
 
 const kpis = [
-	{ label: "Portes d’entrée publiques sur le serveur", before: "483", after: "0", unit: "" },
-	{ label: "Erreurs de code HTML (W3C)", before: n(w3c.before.errors), after: n(w3c.after.errors), unit: "" },
-	{ label: "Fautes d’orthographe et de grammaire corrigées", before: "", after: n(content.corrections), unit: "" },
-	{ label: "Performance mobile de l’accueil", before: `${home.before.performance}`, after: `${home.after.performance}`, unit: "/100" },
+	{
+		label: "Portes d’entrée publiques sur le serveur",
+		before: "483",
+		after: "0",
+		unit: "",
+	},
+	{
+		label: "Erreurs de code HTML (W3C)",
+		before: n(w3c.before.errors),
+		after: n(w3c.after.errors),
+		unit: "",
+	},
+	{
+		label: "Fautes d’orthographe et de grammaire corrigées",
+		before: "",
+		after: n(content.corrections),
+		unit: "",
+	},
+	{
+		label: "Performance mobile de l’accueil",
+		before: `${home.before.performance}`,
+		after: `${home.after.performance}`,
+		unit: "/100",
+	},
 ];
 
 const categories = [
@@ -47,7 +65,6 @@ const categories = [
 
 const onThisPage = [
 	{ href: "#securite", label: "Sécurité" },
-	{ href: "#apercu", label: "Aperçu" },
 	{ href: "#orthographe", label: "Orthographe" },
 	{ href: "#code", label: "Code W3C" },
 	{ href: "#performance", label: "Performance" },
@@ -67,19 +84,19 @@ const maxW3c = Math.max(...w3cTop.map((t) => t.count));
   <section id="intro" class="bg-night text-grey-100 relative isolate overflow-hidden pt-36 pb-20 sm:pt-44 sm:pb-28">
     <GlowBackdrop withParticles />
     <Container>
-      <Badge tone="reversed">Proposition - 2026</Badge>
-      <h1 class="text-grey-50 mt-4 max-w-3xl text-[2.5rem]/tight md:text-[3.5rem]/tight">
+      <div data-animate="up"><Badge tone="reversed">Proposition - 2026</Badge></div>
+      <h1 data-animate="up" style="--delay: 100ms" class="text-grey-50 mt-4 max-w-3xl text-[2.5rem]/tight md:text-[3.5rem]/tight">
         Le même site, <span class="text-lavande">en plus sûr, plus propre et à vous.</span>
       </h1>
-      <p class="mt-6 max-w-2xl text-lg">
+      <p data-animate="up" style="--delay: 200ms" class="mt-6 max-w-2xl text-lg">
         L’ancien site WordPress, bloqué chez l’ancienne agence, a été archivé page par page puis reconstruit :
         tout le contenu est conservé, les adresses des pages aussi. Voici ce qui a changé, chiffres à l’appui.
       </p>
 
-      <dl class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <dl data-stagger="110" class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {
           kpis.map((kpi) => (
-            <div class="reveal rounded-lg border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
+            <div data-animate="up" class="rounded-lg border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
               <dt class="text-sm">{kpi.label}</dt>
               <dd class="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
                 {kpi.before && <span class="text-grey-400 text-lg line-through decoration-1">{kpi.before}</span>}
@@ -94,7 +111,7 @@ const maxW3c = Math.max(...w3cTop.map((t) => t.count));
         }
       </dl>
 
-      <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
+      <div data-animate="up" style="--delay: 450ms" class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
         <nav aria-label="Sur cette page" class="flex flex-wrap gap-2">
           {onThisPage.map((item) => <a href={item.href} class="hover:bg-white/10 rounded-round border border-white/20 px-3 py-1 text-sm transition-colors">{item.label}</a>)}
         </nav>
@@ -107,7 +124,7 @@ const maxW3c = Math.max(...w3cTop.map((t) => t.count));
 
   <!-- Security -->
   <Section id="securite" class="scroll-mt-20">
-    <div class="max-w-3xl">
+    <div data-animate="up" class="max-w-3xl">
       <p class="eyebrow text-primary">Sécurité</p>
       <h2 class="mt-2">Un site qui ne laisse plus de portes ouvertes</h2>
       <p class="text-muted-foreground mt-4 text-lg">
@@ -116,16 +133,16 @@ const maxW3c = Math.max(...w3cTop.map((t) => t.count));
       </p>
     </div>
 
-    <div class="reveal mt-10 overflow-hidden rounded-lg border shadow-soft">
+    <div data-animate="up" class="mt-10 overflow-hidden rounded-lg border shadow-soft">
       <div class="bg-grey-100 hidden grid-cols-[14rem_1fr_1fr] border-b lg:grid" aria-hidden="true">
         <p class="font-heading p-4 ps-6 font-bold">Point</p>
         <p class="font-heading flex items-center gap-2 p-4 font-bold"><Icon name="ph:x-circle" class="text-ruby size-5" />Avant</p>
         <p class="font-heading flex items-center gap-2 p-4 font-bold"><Icon name="ph:check-circle" class="text-emerald size-5" />Après</p>
       </div>
-      <dl class="divide-y">
+      <dl data-stagger="80" class="divide-y">
         {
           security.rows.map((row) => (
-            <div class="grid gap-x-0 lg:grid-cols-[14rem_1fr_1fr]">
+            <div data-animate="left" class="grid gap-x-0 lg:grid-cols-[14rem_1fr_1fr]">
               <dt class="font-heading p-4 pb-0 ps-6 font-bold lg:pb-4">{row.topic}</dt>
               <dd class="flex gap-3 p-4 ps-6 pb-2 lg:ps-4 lg:pb-4">
                 <Icon name="ph:x-circle" class="text-ruby mt-0.5 size-5 shrink-0 lg:hidden" aria-label="Avant" />
@@ -146,7 +163,7 @@ const maxW3c = Math.max(...w3cTop.map((t) => t.count));
       et index public de l’API, sans tentative de connexion ni d’intrusion.
     </p>
 
-    <aside class="reveal mt-10 flex gap-5 rounded-lg border border-gold/40 bg-gold/5 p-6 sm:p-8" aria-labelledby="wordfence-title">
+    <aside data-animate="zoom" class="mt-10 flex gap-5 rounded-lg border border-gold/40 bg-gold/5 p-6 sm:p-8" aria-labelledby="wordfence-title">
       <Icon name="ph:warning" class="text-gold mt-1 size-7 shrink-0" aria-hidden="true" />
       <div class="max-w-4xl">
         <h3 id="wordfence-title" class="text-xl/tight md:text-xl/tight">{security.wordfence.title}</h3>
@@ -164,80 +181,9 @@ const maxW3c = Math.max(...w3cTop.map((t) => t.count));
     </aside>
   </Section>
 
-  <!-- Visual before / after -->
-  <Section id="apercu" class="bg-grey-100 scroll-mt-20">
-    <div class="max-w-3xl">
-      <p class="eyebrow text-primary">Aperçu</p>
-      <h2 class="mt-2">La page d’accueil, avant et après</h2>
-      <p class="text-muted-foreground mt-4 text-lg">
-        Faites glisser le curseur pour comparer. Mêmes textes, mêmes photos, même logo : la mise en page est
-        plus claire et l’appel à l’action « Demander un devis gratuit » passe au premier plan.
-      </p>
-    </div>
-
-    <Compare
-      class="reveal mt-10"
-      before="/shots/avant-desktop.webp"
-      after="/shots/apres-desktop.webp"
-      alt="page d’accueil sur un écran d’ordinateur"
-      width={1440}
-      height={900}
-    />
-
-    <div class="mt-16 grid items-center gap-10 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-16">
-      <Compare
-        class="reveal mx-auto w-full max-w-88"
-        before="/shots/avant-mobile.webp"
-        after="/shots/apres-mobile.webp"
-        alt="page d’accueil sur un téléphone"
-        width={780}
-        height={1688}
-      />
-      <div>
-        <h3>Sur téléphone</h3>
-        <ul class="mt-6 space-y-5">
-          <li class="flex gap-4">
-            <Icon name="ph:cookie" class="text-primary mt-0.5 size-6 shrink-0" aria-hidden="true" />
-            <p><strong>Des cookies dans les règles.</strong> L’ancien site affichait un bandeau avant même le contenu, et déposait un cookie Google sans attendre la réponse. Le nouveau site n’en dépose aucun pour l’instant ; si les statistiques Google ou reCAPTCHA sont gardés, le bandeau reviendra, mais rien ne sera déposé avant l’accord du visiteur.</p>
-          </li>
-          <li class="flex gap-4">
-            <Icon name="ph:phone" class="text-primary mt-0.5 size-6 shrink-0" aria-hidden="true" />
-            <p><strong>Appeler en un geste.</strong> Une barre « Appeler / Devis gratuit » reste en bas de l’écran pendant toute la visite.</p>
-          </li>
-          <li class="flex gap-4">
-            <Icon name="ph:seal-check" class="text-primary mt-0.5 size-6 shrink-0" aria-hidden="true" />
-            <p><strong>La confiance dès l’accueil.</strong> La note Google, les années d’expérience, les agences et la garantie sont visibles sans chercher.</p>
-          </li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="mt-16">
-      <div class="max-w-3xl">
-        <h3>Sur Firefox</h3>
-        <p class="mt-6 flex gap-4">
-          <Icon name="ph:browser" class="text-primary mt-0.5 size-6 shrink-0" aria-hidden="true" />
-          <span>
-            <strong>Un menu qui ne décroche plus.</strong> Sur Firefox, le menu de l’ancien site se détachait dès que l’on
-            faisait défiler la page : il restait bloqué au milieu de l’écran, par-dessus le texte, puis disparaissait.
-            Le nouveau menu reste en haut de l’écran, sur Firefox comme sur Chrome et Edge.
-          </span>
-        </p>
-      </div>
-      <Compare
-        class="reveal mt-8"
-        before="/shots/firefox-avant.webp"
-        after="/shots/firefox-apres.webp"
-        alt="accueil sur Firefox, après avoir fait défiler la page"
-        width={1440}
-        height={900}
-      />
-    </div>
-  </Section>
-
   <!-- Spelling -->
-  <Section id="orthographe" class="scroll-mt-20">
-    <div class="max-w-3xl">
+  <Section id="orthographe" class="bg-grey-100 scroll-mt-20">
+    <div data-animate="up" class="max-w-3xl">
       <p class="eyebrow text-primary">Orthographe</p>
       <h2 class="mt-2">{content.corrections} fautes corrigées, le style intact</h2>
       <p class="text-muted-foreground mt-4 text-lg">
@@ -247,7 +193,7 @@ const maxW3c = Math.max(...w3cTop.map((t) => t.count));
     </div>
 
     <div class="mt-10 grid gap-6 lg:grid-cols-[20rem_1fr]">
-      <div class="reveal rounded-lg border p-6 shadow-soft">
+      <div data-animate="left" class="rounded-lg border p-6 shadow-soft">
         <h3 class="text-xl/tight md:text-xl/tight">Par type de faute</h3>
         <dl class="mt-5 space-y-3">
           {
@@ -258,7 +204,7 @@ const maxW3c = Math.max(...w3cTop.map((t) => t.count));
                   <dd class="font-bold">{t.count}</dd>
                 </div>
                 <div class="bg-grey-100 mt-1 h-2 overflow-hidden rounded-round" aria-hidden="true">
-                  <div class="bg-primary h-full rounded-round" style={`width: ${Math.max(2, (t.count / maxCorrections) * 100)}%`}></div>
+                  <div data-grow class="bg-primary h-full rounded-round" style={`width: ${Math.max(2, (t.count / maxCorrections) * 100)}%`}></div>
                 </div>
               </div>
             ))
@@ -266,10 +212,10 @@ const maxW3c = Math.max(...w3cTop.map((t) => t.count));
         </dl>
       </div>
 
-      <ul class="grid gap-4 md:grid-cols-2">
+      <ul data-stagger="110" class="grid gap-4 md:grid-cols-2">
         {
           correctionExamples.map((ex) => (
-            <li class="reveal rounded-lg border p-6 shadow-soft">
+            <li data-animate="up" class="rounded-lg border p-6 shadow-soft">
               <p class="eyebrow text-primary text-xs">{ex.why}</p>
               <p class="mt-3 flex gap-3">
                 <Icon name="ph:x-circle" class="text-ruby mt-0.5 size-5 shrink-0" aria-label="Avant" />
@@ -292,8 +238,8 @@ const maxW3c = Math.max(...w3cTop.map((t) => t.count));
   </Section>
 
   <!-- W3C and stack -->
-  <Section id="code" class="bg-grey-100 scroll-mt-20">
-    <div class="max-w-3xl">
+  <Section id="code" class="scroll-mt-20">
+    <div data-animate="up" class="max-w-3xl">
       <p class="eyebrow text-primary">Qualité du code</p>
       <h2 class="mt-2">Validateur W3C : de {n(w3c.before.errors)} erreurs à zéro</h2>
       <p class="text-muted-foreground mt-4 text-lg">
@@ -303,7 +249,7 @@ const maxW3c = Math.max(...w3cTop.map((t) => t.count));
     </div>
 
     <div class="mt-10 grid gap-6 lg:grid-cols-2">
-      <div class="reveal rounded-lg border bg-white p-8 shadow-soft">
+      <div data-animate="left" class="rounded-lg border bg-white p-8 shadow-soft">
         <Badge>Avant</Badge>
         <p class="font-heading text-ruby mt-4 text-[3rem]/none font-bold">{n(w3c.before.errors)}</p>
         <p class="text-muted-foreground mt-2">erreurs et {n(w3c.before.warnings)} avertissements, réparties sur les {w3c.before.pages} pages : aucune n’y échappe</p>
@@ -317,33 +263,33 @@ const maxW3c = Math.max(...w3cTop.map((t) => t.count));
                   <dd class="font-bold">{n(t.count)}</dd>
                 </div>
                 <div class="bg-grey-100 mt-1 h-2 overflow-hidden rounded-round" aria-hidden="true">
-                  <div class="bg-ruby h-full rounded-round" style={`width: ${(t.count / maxW3c) * 100}%`}></div>
+                  <div data-grow class="bg-ruby h-full rounded-round" style={`width: ${(t.count / maxW3c) * 100}%`}></div>
                 </div>
               </div>
             ))
           }
         </dl>
       </div>
-      <div class="reveal bg-night text-grey-100 shadow-glow relative isolate overflow-hidden rounded-lg p-8">
+      <div data-animate="right" style="--delay: 120ms" class="bg-night text-grey-100 shadow-glow relative isolate overflow-hidden rounded-lg p-8">
         <GlowBackdrop />
         <Badge tone="reversed">Après</Badge>
         <p class="font-heading text-grey-50 mt-4 text-[3rem]/none font-bold">0</p>
         <p class="mt-2">erreur et 0 avertissement, sur les {w3c.after.pages} pages</p>
-        <ul class="mt-8 space-y-3">
+        <ul data-stagger="90" class="mt-8 space-y-3">
           {stack.after.parts.map((part) => (
-            <li class="flex gap-3"><Icon name="ph:check-circle" class="text-lavande mt-0.5 size-5 shrink-0" aria-hidden="true" />{part}</li>
+            <li data-animate="right" class="flex gap-3"><Icon name="ph:check-circle" class="text-lavande mt-0.5 size-5 shrink-0" aria-hidden="true" />{part}</li>
           ))}
         </ul>
       </div>
     </div>
 
-    <dl class="mt-6 grid gap-6 sm:grid-cols-2">
-      <div class="reveal rounded-lg border bg-white p-6">
+    <dl data-stagger="120" class="mt-6 grid gap-6 sm:grid-cols-2">
+      <div data-animate="up" class="rounded-lg border bg-white p-6">
         <dt class="text-muted-foreground">Code HTML de l’accueil</dt>
         <dd class="font-heading mt-2 text-[2rem]/tight font-bold">{n(homeHtmlKiB.before)} Ko → {homeHtmlKiB.after} Ko</dd>
         <dd class="text-muted-foreground mt-1 text-sm">dix fois moins de code à télécharger et à lire pour le navigateur</dd>
       </div>
-      <div class="reveal rounded-lg border bg-white p-6">
+      <div data-animate="up" class="rounded-lg border bg-white p-6">
         <dt class="text-muted-foreground">Fichiers de scripts sur l’accueil</dt>
         <dd class="font-heading mt-2 text-[2rem]/tight font-bold">{homeScripts.before} → {homeScripts.after}</dd>
         <dd class="text-muted-foreground mt-1 text-sm">les quelques lignes utiles sont intégrées à la page</dd>
@@ -352,8 +298,8 @@ const maxW3c = Math.max(...w3cTop.map((t) => t.count));
   </Section>
 
   <!-- Lighthouse -->
-  <Section id="performance" class="scroll-mt-20">
-    <div class="max-w-3xl">
+  <Section id="performance" class="bg-grey-100 scroll-mt-20">
+    <div data-animate="up" class="max-w-3xl">
       <p class="eyebrow text-primary">Performance et accessibilité</p>
       <h2 class="mt-2">Les scores Google Lighthouse</h2>
       <p class="text-muted-foreground mt-4 text-lg">
@@ -362,7 +308,7 @@ const maxW3c = Math.max(...w3cTop.map((t) => t.count));
       </p>
     </div>
 
-    <div class="reveal mt-10 overflow-x-auto rounded-lg border bg-white shadow-soft">
+    <div data-animate="up" class="mt-10 overflow-x-auto rounded-lg border bg-white shadow-soft">
       <table class="w-full min-w-3xl text-left">
         <caption class="sr-only">Scores Lighthouse sur mobile, ancien site puis nouveau site, pour cinq pages</caption>
         <thead class="border-b">
@@ -371,10 +317,10 @@ const maxW3c = Math.max(...w3cTop.map((t) => t.count));
             {categories.map((c) => <th scope="col" class="font-heading p-4">{c.label}</th>)}
           </tr>
         </thead>
-        <tbody class="divide-y">
+        <tbody data-stagger="90" class="divide-y">
           {
             lighthouse.pages.map((page) => (
-              <tr>
+              <tr data-animate="up">
                 <th scope="row" class="p-4 ps-6 font-bold">{page.label}</th>
                 {categories.map((c) => (
                   <td class="p-4">
@@ -392,18 +338,18 @@ const maxW3c = Math.max(...w3cTop.map((t) => t.count));
       </table>
     </div>
 
-    <div class="mt-10 grid gap-6 md:grid-cols-3">
-      <div class="reveal lift rounded-lg border bg-white p-6 shadow-soft">
+    <div data-stagger="120" class="mt-10 grid gap-6 md:grid-cols-3">
+      <div data-animate="up" class="lift rounded-lg border bg-white p-6 shadow-soft">
         <Icon name="ph:lightning" class="text-primary size-8" aria-hidden="true" />
         <p class="font-heading mt-4 text-[2rem]/none font-bold">{n(home.before.lcp)} s → {n(home.after.lcp)} s</p>
         <p class="text-muted-foreground mt-2">Temps d’affichage de l’image principale de l’accueil sur un téléphone en 4G.</p>
       </div>
-      <div class="reveal lift rounded-lg border bg-white p-6 shadow-soft">
+      <div data-animate="up" class="lift rounded-lg border bg-white p-6 shadow-soft">
         <Icon name="ph:plug" class="text-primary size-8" aria-hidden="true" />
         <p class="font-heading mt-4 text-[2rem]/none font-bold">{home.before.requests} → {home.after.requests}</p>
         <p class="text-muted-foreground mt-2">Fichiers téléchargés pour afficher l’accueil, dont {home.before.thirdPartyRequests} venant de services tiers avant, aucun après.</p>
       </div>
-      <div class="reveal lift rounded-lg border bg-white p-6 shadow-soft">
+      <div data-animate="up" class="lift rounded-lg border bg-white p-6 shadow-soft">
         <Icon name="ph:person-arms-spread" class="text-primary size-8" aria-hidden="true" />
         <p class="font-heading mt-4 text-[2rem]/none font-bold">100/100</p>
         <p class="text-muted-foreground mt-2">Accessibilité sur toutes les pages testées : contrastes, libellés des boutons et des champs, navigation au clavier.</p>
@@ -412,15 +358,15 @@ const maxW3c = Math.max(...w3cTop.map((t) => t.count));
   </Section>
 
   <!-- What's new -->
-  <Section id="nouveautes" class="bg-grey-100 scroll-mt-20">
-    <div class="max-w-3xl">
+  <Section id="nouveautes" class="scroll-mt-20">
+    <div data-animate="up" class="max-w-3xl">
       <p class="eyebrow text-primary">Nouveautés</p>
       <h2 class="mt-2">Ce que le visiteur gagne</h2>
     </div>
-    <ul class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <ul data-stagger="100" class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {
         novelties.map((item) => (
-          <li class="reveal lift rounded-lg border bg-white p-6 shadow-soft">
+          <li data-animate="up" class="lift rounded-lg border bg-white p-6 shadow-soft">
             <span class="bg-primary/10 text-primary flex size-12 items-center justify-center rounded-md">
               <Icon name={item.icon} class="size-6" aria-hidden="true" />
             </span>
@@ -432,7 +378,4 @@ const maxW3c = Math.max(...w3cTop.map((t) => t.count));
     </ul>
   </Section>
 
-  <SiteFooter>
-    <p>Chiffres mesurés le {measuredOn}.</p>
-  </SiteFooter>
 </Layout>

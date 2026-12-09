@@ -31,3 +31,12 @@
 	font-display: swap;
 	src: url("/fonts/lato-latin-700-normal.woff2") format("woff2");
 }
+
+/* Keirozen logo typeface (keirozen-doc: --font-logo), from @fontsource/lexend, SIL Open Font License 1.1. */
+@font-face {
+	font-family: Lexend;
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+	src: url("/fonts/lexend-latin-700-normal.woff2") format("woff2");
+}

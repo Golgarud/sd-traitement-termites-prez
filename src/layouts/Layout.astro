@@ -21,6 +21,8 @@ const { description, title } = Astro.props;
     <meta name="robots" content="noindex, nofollow" />
     <link rel="preload" href="/fonts/manrope-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- Before first paint: lets the entrance animations hide their elements without a flash. -->
+    <script is:inline>document.documentElement.classList.add("js-animate");</script>
   </head>
   <body class="flex min-h-screen flex-col">
     <a
@@ -33,5 +35,8 @@ const { description, title } = Astro.props;
     <main id="contenu" class="flex-1">
       <slot />
     </main>
+    <script>
+      import "@/scripts/animate";
+    </script>
   </body>
 </html>

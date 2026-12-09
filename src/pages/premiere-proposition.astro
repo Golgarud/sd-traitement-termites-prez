@@ -1,0 +1,136 @@
+---
+import { Icon } from "astro-icon/components";
+import Badge from "@/components/Badge.astro";
+import { Button } from "@/components/button";
+import Compare from "@/components/Compare.astro";
+import Container from "@/components/Container.astro";
+import GlowBackdrop from "@/components/GlowBackdrop.astro";
+import Section from "@/components/Section.astro";
+import SiteHeader from "@/components/SiteHeader.astro";
+import { PROPOSAL_URL } from "@/data/site";
+import Layout from "@/layouts/Layout.astro";
+---
+
+<Layout
+  title="Première proposition · SD Traitement Termites · Keir"
+  description="La première proposition de Keir pour le nouveau site de SD Traitement Termites : l’ancien site et le nouveau, côte à côte."
+>
+  <SiteHeader slot="header" />
+
+  <section id="intro" class="bg-night text-grey-100 relative isolate overflow-hidden pt-36 pb-20 sm:pt-44 sm:pb-24">
+    <GlowBackdrop withParticles />
+    <Container>
+      <div data-animate="up"><Badge tone="reversed">Proposition - 2026</Badge></div>
+      <h1 data-animate="up" style="--delay: 100ms" class="text-grey-50 mt-4 max-w-3xl text-[2.5rem]/tight md:text-[3.5rem]/tight">
+        Première proposition
+      </h1>
+      <p
+        data-animate="up"
+        style="--delay: 200ms"
+        class="mt-8 flex max-w-2xl gap-4 rounded-lg border border-white/15 bg-white/5 p-5 backdrop-blur-sm"
+      >
+        <Icon name="ph:pencil-simple-line" class="text-lavande mt-0.5 size-6 shrink-0" aria-hidden="true" />
+        <span>
+          <strong class="text-grey-50">Une première version.</strong> Elle reprend le contenu et l’esprit du site
+          actuel.<br />
+          Si vous le souhaitez, le site peut aussi être entièrement redessiné.
+        </span>
+      </p>
+    </Container>
+  </section>
+
+  <Section id="apercu" class="scroll-mt-20">
+    <div data-animate="up" class="max-w-3xl">
+      <p class="eyebrow text-primary">Aperçu</p>
+      <h2 class="mt-2">La page d’accueil, avant et après</h2>
+      <p class="text-muted-foreground mt-4 text-lg">
+        Faites glisser le curseur pour comparer. Mêmes textes, mêmes photos, même logo : la mise en page est
+        plus claire et l’appel à l’action « Demander un devis gratuit » passe au premier plan.
+      </p>
+    </div>
+
+    <div data-animate="zoom" class="mt-10">
+      <Compare
+        before="/shots/avant-desktop.webp"
+        after="/shots/apres-desktop.webp"
+        alt="page d’accueil sur un écran d’ordinateur"
+        width={1440}
+        height={900}
+        />
+    </div>
+
+    <div class="mt-16 grid items-center gap-10 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-16">
+      <div data-animate="left" class="mx-auto w-full max-w-88">
+        <Compare
+          before="/shots/avant-mobile.webp"
+          after="/shots/apres-mobile.webp"
+          alt="page d’accueil sur un téléphone"
+          width={780}
+          height={1688}
+          />
+      </div>
+      <div>
+        <h3>Sur téléphone</h3>
+        <ul data-stagger="120" class="mt-6 space-y-5">
+          <li data-animate="right" class="flex gap-4">
+            <Icon name="ph:cookie" class="text-primary mt-0.5 size-6 shrink-0" aria-hidden="true" />
+            <p><strong>Des cookies dans les règles.</strong> L’ancien site affichait un bandeau avant même le contenu, et déposait un cookie Google sans attendre la réponse. Le nouveau site n’en dépose aucun pour l’instant ; si les statistiques Google ou reCAPTCHA sont gardés, le bandeau reviendra, mais rien ne sera déposé avant l’accord du visiteur.</p>
+          </li>
+          <li data-animate="right" class="flex gap-4">
+            <Icon name="ph:phone" class="text-primary mt-0.5 size-6 shrink-0" aria-hidden="true" />
+            <p><strong>Appeler en un geste.</strong> Une barre « Appeler / Devis gratuit » reste en bas de l’écran pendant toute la visite.</p>
+          </li>
+          <li data-animate="right" class="flex gap-4">
+            <Icon name="ph:seal-check" class="text-primary mt-0.5 size-6 shrink-0" aria-hidden="true" />
+            <p><strong>La confiance dès l’accueil.</strong> La note Google, les années d’expérience, les agences et la garantie sont visibles sans chercher.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-16">
+      <div data-animate="up" class="max-w-3xl">
+        <h3>Sur Firefox</h3>
+        <p class="mt-6 flex gap-4">
+          <Icon name="ph:browser" class="text-primary mt-0.5 size-6 shrink-0" aria-hidden="true" />
+          <span>
+            <strong>Un menu qui ne décroche plus.</strong> Sur Firefox, le menu de l’ancien site se détachait dès que l’on
+            faisait défiler la page : il restait bloqué au milieu de l’écran, par-dessus le texte, puis disparaissait.
+            Le nouveau menu reste en haut de l’écran, sur Firefox comme sur Chrome et Edge.
+          </span>
+        </p>
+      </div>
+      <div data-animate="zoom" class="mt-8">
+        <Compare
+          before="/shots/firefox-avant.webp"
+          after="/shots/firefox-apres.webp"
+          alt="accueil sur Firefox, après avoir fait défiler la page"
+          width={1440}
+          height={900}
+          />
+      </div>
+    </div>
+  </Section>
+
+
+  <!-- Link to the new website -->
+  <Section tone="night" class="relative isolate overflow-hidden">
+    <GlowBackdrop />
+    <div data-animate="up" class="flex flex-col items-center text-center">
+      <h2 class="text-grey-50">Découvrir le nouveau site</h2>
+      <p class="mt-4 max-w-2xl text-lg">Toutes les pages, en ligne, telles qu’elles seront après la bascule.</p>
+      {
+        PROPOSAL_URL ? (
+          <Button href={PROPOSAL_URL} variant="inverse" class="mt-8" target="_blank" rel="noopener">
+            Voir le nouveau site <Icon name="ph:arrow-up-right" aria-hidden="true" />
+          </Button>
+        ) : (
+          <span class="text-grey-300 mt-8 inline-flex h-12 items-center rounded-sm border border-dashed border-white/30 px-5 font-bold">
+            Lien bientôt disponible
+          </span>
+        )
+      }
+    </div>
+  </Section>
+
+</Layout>

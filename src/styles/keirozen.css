@@ -1,7 +1,6 @@
 @import "tailwindcss";
 @import "./fonts.css";
 
-
 /* Scroll-driven fade-up, CSS only: browsers without view timelines and reduced-motion users just see the element.
    Longhands on purpose: the minifier folds a shorthand + animation-timeline into `animation: … view()`, which browsers reject. */
 @utility reveal {
@@ -84,6 +83,7 @@
 
 	--font-heading: Manrope, ui-sans-serif, system-ui, sans-serif;
 	--font-sans: Lato, ui-sans-serif, system-ui, sans-serif;
+	--font-logo: Lexend, Manrope, ui-sans-serif, system-ui, sans-serif;
 
 	/* Admin type scale (assets/scss/abstracts/_variables.scss): 14 / 16 / 18 / 20. Nothing below 14px, except uppercase labels (xs, 12px). */
 	--text-xs: 0.75rem;
@@ -221,5 +221,66 @@
 	}
 	input[type="checkbox"] {
 		@apply rounded-xs;
+	}
+}
+
+/* Entrance animations, see src/scripts/animate.ts. Hidden only while <html> has .js-animate and the visitor accepts motion. */
+@media (prefers-reduced-motion: no-preference) {
+	.js-animate [data-animate] {
+		transition-delay: var(--delay, 0ms);
+		transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+		transition-duration: 700ms;
+		transition-property: opacity, translate, scale;
+	}
+	.js-animate [data-animate]:not(.is-visible) {
+		opacity: 0;
+	}
+	.js-animate [data-animate="up"]:not(.is-visible) {
+		translate: 0 1.75rem;
+	}
+	.js-animate [data-animate="left"]:not(.is-visible) {
+		translate: -2.5rem 0;
+	}
+	.js-animate [data-animate="right"]:not(.is-visible) {
+		translate: 2.5rem 0;
+	}
+	.js-animate [data-animate="zoom"]:not(.is-visible) {
+		scale: 0.94;
+	}
+
+	/* Bars grow from the left. */
+	.js-animate [data-grow] {
+		transform-origin: left;
+		transition: scale 1100ms cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 150ms);
+	}
+	.js-animate [data-grow]:not(.is-visible) {
+		scale: 0 1;
+	}
+
+	/* Score rings fill up (the ring uses pathLength="100"). */
+	.js-animate [data-ring] {
+		transition: stroke-dashoffset 1200ms cubic-bezier(0.22, 1, 0.36, 1) 200ms;
+	}
+	.js-animate [data-ring]:not(.is-visible) {
+		stroke-dashoffset: 100;
+	}
+}
+
+/* Bigger, slower entrance for the two logos of the home banner. */
+@media (prefers-reduced-motion: no-preference) {
+	.js-animate [data-animate="from-left"],
+	.js-animate [data-animate="from-right"] {
+		transition-duration: 1100ms;
+	}
+	.js-animate [data-animate="from-left"]:not(.is-visible) {
+		scale: 0.85;
+		translate: -6rem 0;
+	}
+	.js-animate [data-animate="from-right"]:not(.is-visible) {
+		scale: 0.85;
+		translate: 6rem 0;
+	}
+	.js-animate [data-animate="zoom"]:not(.is-visible):has(> svg) {
+		scale: 0.3;
 	}
 }

@@ -1,42 +1,285 @@
 ---
 import { Icon } from "astro-icon/components";
 import Badge from "@/components/Badge.astro";
-import { Button } from "@/components/button";
+import Compare from "@/components/Compare.astro";
 import Container from "@/components/Container.astro";
 import GlowBackdrop from "@/components/GlowBackdrop.astro";
+import KeirozenLogo from "@/components/KeirozenLogo.astro";
 import Section from "@/components/Section.astro";
-import SiteFooter from "@/components/SiteFooter.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
 import Layout from "@/layouts/Layout.astro";
+
+interface Line {
+	label: string;
+	price: string;
+	unit?: string;
+	note?: string;
+	logo?: boolean;
+}
+
+const options: {
+	letter: string;
+	name: string;
+	lines: Line[];
+	commitment: string;
+}[] = [
+	{
+		letter: "A",
+		name: "Agence web",
+		lines: [
+			{
+				label: "Site internet",
+				price: "2 500 €",
+				unit: "HT",
+				note: "Paiement unique",
+			},
+			{
+				label: "Hébergement",
+				price: "50 €",
+				unit: "HT / mois",
+				note: "Optionnel, engagement d’un an minimum",
+			},
+		],
+		commitment:
+			"Sans engagement pour le site ; un an minimum pour l’hébergement, s’il est choisi.",
+	},
+	{
+		letter: "B",
+		name: "SaaS",
+		lines: [
+			{ label: "Site internet", price: "Offert" },
+			{ label: "Hébergement", price: "Offert" },
+			{ label: "CRM", price: "170 €", unit: "HT / mois", logo: true },
+		],
+		commitment: "Engagement de deux ans.",
+	},
+];
+
+const extras = [
+	{
+		icon: "ph:paint-brush",
+		title: "Refonte graphique",
+		text: "Un nouveau design pour le site, au lieu de reprendre celui d’aujourd’hui.",
+		from: true,
+		price: "1 000 €",
+		unit: "HT",
+		detail: "Paiement unique",
+	},
+	{
+		icon: "ph:megaphone",
+		title: "Campagnes Google Ads",
+		text: "Création et suivi de vos annonces sur Google.",
+		price: "5 %",
+		unit: "du budget publicitaire mensuel",
+		detail: "minimum 25 € HT par mois",
+	},
+];
+// Keirozen CRM features. Each screenshot exists in light and dark mode: public/shots/keirozen-<shot>-clair|sombre.webp
+const crmHighlights = [
+	{
+		icon: "ph:calendar-check",
+		title: "Prise de rendez-vous",
+		text: "Prenez vos rendez-vous en quelques clics : ils se synchronisent avec votre agenda.",
+		shot: "agenda",
+		alt: "l’agenda de Keirozen",
+	},
+	{
+		icon: "ph:address-book",
+		title: "Gestion des clients",
+		text: "Toutes vos fiches clients au même endroit, faciles à retrouver et à trier.",
+		shot: "clients",
+		alt: "la liste des clients dans Keirozen",
+	},
+];
+
+const crmFeatures = [
+	{
+		icon: "ph:file-text",
+		title: "Devis",
+		text: "Créez vos devis et envoyez-les à vos clients.",
+	},
+	{
+		icon: "ph:envelope-simple",
+		title: "E-mails commerciaux",
+		text: "Envoyez vos offres et vos relances par e-mail.",
+	},
+	{
+		icon: "ph:chat-text",
+		title: "SMS commerciaux",
+		text: "Touchez vos clients directement sur leur téléphone.",
+	},
+	{
+		icon: "ph:chats-circle",
+		title: "Messagerie d’équipe",
+		text: "Discutez avec vos équipes, sans quitter l’outil.",
+	},
+	{
+		icon: "ph:users-three",
+		title: "Gestion des équipes",
+		text: "Organisez vos équipes et leurs accès.",
+	},
+	{
+		icon: "ph:calendar-x",
+		title: "RH et congés",
+		text: "Suivi des congés et des absences.",
+		soon: "Bientôt · 2027",
+	},
+];
 ---
 
 <Layout
   title="Tarifs · SD Traitement Termites · Keir"
-  description="La proposition tarifaire de Keir pour le site de SD Traitement Termites."
+  description="Les tarifs de Keir pour le site de SD Traitement Termites : deux formules, agence web ou SaaS."
 >
   <SiteHeader slot="header" />
 
   <section id="intro" class="bg-night text-grey-100 relative isolate overflow-hidden pt-36 pb-20 sm:pt-44 sm:pb-24">
     <GlowBackdrop withParticles />
     <Container>
-      <Badge tone="reversed">Proposition - 2026</Badge>
-      <h1 class="text-grey-50 mt-4 max-w-3xl text-[2.5rem]/tight md:text-[3.5rem]/tight">Tarifs</h1>
+      <div data-animate="up"><Badge tone="reversed">Proposition - 2026</Badge></div>
+      <h1 data-animate="up" style="--delay: 100ms" class="text-grey-50 mt-4 max-w-3xl text-[2.5rem]/tight md:text-[3.5rem]/tight">
+        Tarifs
+      </h1>
+      <p data-animate="up" style="--delay: 200ms" class="mt-6 max-w-2xl text-lg">
+        Deux formules au choix. Dans les deux cas, le site vous appartient entièrement.
+      </p>
     </Container>
   </section>
 
-  <!-- Placeholder until the offer is written. -->
   <Section>
-    <div class="flex flex-col items-start gap-4 rounded-lg border border-dashed p-8">
-      <span class="bg-primary/10 text-primary flex size-12 items-center justify-center rounded-md">
-        <Icon name="ph:hourglass" class="size-6" aria-hidden="true" />
-      </span>
-      <h2 class="text-2xl/tight md:text-[2rem]/tight">La proposition tarifaire arrive bientôt</h2>
-      <p class="text-muted-foreground max-w-2xl">En attendant, le comparatif montre ce que la refonte apporte.</p>
-      <Button href="/comparatif/" variant="outline">
-        Voir le comparatif <Icon name="ph:arrow-right" aria-hidden="true" />
-      </Button>
-    </div>
+    <ul data-stagger="140" class="grid gap-6 lg:grid-cols-2">
+      {
+        options.map((option) => (
+          <li data-animate="up" class="flex flex-col rounded-lg border bg-white p-8 shadow-soft">
+            <p class="eyebrow text-primary">Option {option.letter}</p>
+            <h2 class="mt-2 text-[2rem]/tight md:text-[2.25rem]/tight">{option.name}</h2>
+
+            <dl class="mt-8 divide-y border-y">
+              {option.lines.map((line) => (
+                <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-5">
+                  <dt class="flex flex-col gap-2">
+                    {
+                      line.logo ? (
+                        // CRM in the logo's typeface (Lexend) and colour, set on the wordmark's baseline.
+                        <span class="flex flex-wrap items-center gap-x-4 gap-y-2">
+                          <span class="flex items-end gap-2">
+                            <KeirozenLogo class="h-9 w-auto" />
+                            <span class="font-logo mb-[0.42rem] text-xl/none font-bold text-[#45116D]">{line.label}</span>
+                          </span>
+                          <a
+                            href="#keirozen"
+                            class="text-primary border-primary/40 hover:bg-primary inline-flex items-center gap-1 rounded-round border px-3 py-1 text-sm font-bold transition-colors hover:text-white"
+                          >
+                            Découvrir <Icon name="ph:arrow-down" class="size-3.5" aria-hidden="true" />
+                          </a>
+                        </span>
+                      ) : (
+                        <span class="font-bold">{line.label}</span>
+                      )
+                    }
+                    {line.note && <span class="text-muted-foreground text-sm">{line.note}</span>}
+                  </dt>
+                  <dd class="font-heading text-end">
+                    <span class:list={["text-[1.75rem]/none font-bold", line.price === "Offert" && "text-emerald"]}>{line.price}</span>
+                    {line.unit && <span class="text-muted-foreground ms-1.5 font-normal">{line.unit}</span>}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+
+            <p class="mt-6 flex gap-3">
+              <Icon name="ph:key" class="text-primary mt-0.5 size-5 shrink-0" aria-hidden="true" />
+              <span><strong>Le site vous appartient entièrement.</strong> {option.commitment}</span>
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <h2 data-animate="up" class="mt-16 text-2xl/tight md:text-[2rem]/tight">En option</h2>
+    <ul data-stagger="140" class="mt-6 grid gap-6 lg:grid-cols-2">
+      {
+        extras.map((extra) => (
+          <li data-animate="up" class="flex flex-col gap-6 rounded-lg border border-dashed p-8">
+            <div class="flex gap-4">
+              <span class="bg-primary/10 text-primary flex size-12 shrink-0 items-center justify-center rounded-md">
+                <Icon name={extra.icon} class="size-6" aria-hidden="true" />
+              </span>
+              <div>
+                <h3 class="text-xl/tight md:text-xl/tight">{extra.title}</h3>
+                <p class="text-muted-foreground mt-1">{extra.text}</p>
+              </div>
+            </div>
+            <p class="font-heading mt-auto">
+              {extra.from && <span class="text-muted-foreground me-1.5 font-normal">À partir de</span>}
+              <span class="text-[1.75rem]/none font-bold">{extra.price}</span>
+              <span class="text-muted-foreground ms-1.5 font-normal">{extra.unit}</span>
+              <span class="text-muted-foreground block text-sm font-normal">{extra.detail}</span>
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="text-muted-foreground mt-6 text-sm">Prix hors taxes.</p>
   </Section>
 
-  <SiteFooter />
+  <!-- Keirozen CRM, included in option B -->
+  <Section id="keirozen" class="bg-grey-100 scroll-mt-20">
+    <div data-animate="up" class="max-w-3xl">
+      <p class="eyebrow text-primary">Inclus dans l’option B</p>
+      <h2 class="mt-3 flex flex-wrap items-end gap-3">
+        <KeirozenLogo class="h-12 w-auto" />
+        <span class="font-logo mb-2 text-[1.75rem]/none font-bold text-[#45116D]">CRM</span>
+      </h2>
+      <p class="text-muted-foreground mt-5 text-lg">
+        Rendez-vous, clients, devis, relances et équipes : toute votre activité commerciale dans un seul outil.
+      </p>
+    </div>
+
+    <div class="mt-12 space-y-16">
+      {
+        crmHighlights.map((item, index) => (
+          <div class="grid items-center gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-12">
+            <div data-animate={index % 2 ? "right" : "left"} class:list={[index % 2 && "lg:order-2"]}>
+              <span class="bg-primary/10 text-primary flex size-12 items-center justify-center rounded-md">
+                <Icon name={item.icon} class="size-6" aria-hidden="true" />
+              </span>
+              <h3 class="mt-5">{item.title}</h3>
+              <p class="text-muted-foreground mt-3 text-lg">{item.text}</p>
+            </div>
+            <div data-animate="zoom" class:list={[index % 2 && "lg:order-1"]}>
+              <Compare
+                before={`/shots/keirozen-${item.shot}-clair.webp`}
+                after={`/shots/keirozen-${item.shot}-sombre.webp`}
+                beforeLabel="Clair"
+                afterLabel="Sombre"
+                alt={item.alt}
+                width={1920}
+                height={1200}
+              />
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <ul data-stagger="90" class="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        crmFeatures.map((feature) => (
+          <li data-animate="up" class="lift rounded-lg border bg-white p-6 shadow-soft">
+            <div class="flex items-start justify-between gap-3">
+              <span class="bg-primary/10 text-primary flex size-12 items-center justify-center rounded-md">
+                <Icon name={feature.icon} class="size-6" aria-hidden="true" />
+              </span>
+              {feature.soon && <Badge>{feature.soon}</Badge>}
+            </div>
+            <h3 class="mt-5 text-xl/tight md:text-xl/tight">{feature.title}</h3>
+            <p class="text-muted-foreground mt-2">{feature.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
 </Layout>

@@ -6,9 +6,9 @@ interface Props {
 }
 
 const { class: className, value } = Astro.props;
-const tone = value >= 90 ? "text-emerald" : value >= 50 ? "text-gold" : "text-ruby";
+const tone =
+	value >= 90 ? "text-emerald" : value >= 50 ? "text-gold" : "text-ruby";
 const r = 16;
-const length = 2 * Math.PI * r;
 ---
 
 <span class:list={['relative inline-flex size-12 shrink-0 items-center justify-center', tone, className]}>
@@ -22,7 +22,10 @@ const length = 2 * Math.PI * r;
       stroke="currentColor"
       stroke-width="4"
       stroke-linecap="round"
-      stroke-dasharray={`${(length * value) / 100} ${length}`}
+      pathLength="100"
+      stroke-dasharray="100"
+      stroke-dashoffset={100 - value}
+      data-ring
     />
   </svg>
   <span class="font-heading text-sm font-bold">{value}</span>
