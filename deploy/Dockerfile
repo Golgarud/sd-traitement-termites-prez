@@ -1,6 +1,7 @@
 # The built site (dist/, from `bun run build` on the machine that deploys) and its production
-# dependencies, installed by Bun from bun.lock, run by Node. See scripts/deploy.mjs.
-FROM oven/bun:1.3-alpine AS deps
+# dependencies, installed by Bun from bun.lock (Bun 1.4, as its lockfile format needs), run by Node.
+# See scripts/deploy.mjs.
+FROM oven/bun:1.4-alpine AS deps
 LABEL app=sd-termites
 WORKDIR /app
 COPY package.json bun.lock ./
