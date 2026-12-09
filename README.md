@@ -1,8 +1,14 @@
 # SD Traitement Termites · présentation avant / après
 
-Une page qui présente la refonte du site de SD Traitement Termites : l’ancien site WordPress face au nouveau site Astro, chiffres à l’appui.
+La proposition de Keir pour le site de SD Traitement Termites, en trois pages :
 
-Elle reprend l’apparence du site public de Keirozen (`keirozen-front`) : palette, typographies Manrope / Lato, styles et composants de base (`src/styles/keirozen.css`, `src/components`).
+- `/` : Pourquoi Keir ;
+- `/comparatif/` : l’ancien site WordPress face au nouveau site Astro, chiffres à l’appui ;
+- `/tarifs/` : à compléter.
+
+Le menu (`src/data/site.ts`) mène aussi à la « Première proposition », le nouveau site : renseigner `PROPOSAL_URL` une fois en ligne.
+
+La présentation reprend l’apparence du site public de Keirozen (`keirozen-front`) : palette, typographies Manrope / Lato, styles et composants de base (`src/styles/keirozen.css`, `src/components`).
 
 ```sh
 bun install

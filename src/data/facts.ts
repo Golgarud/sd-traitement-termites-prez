@@ -55,7 +55,6 @@ export const novelties = [
 	{ icon: "ph:buildings", title: "Page « Notre entreprise »", text: "L’histoire, les valeurs, les certifications et la zone d’intervention, rassemblées sur une page dédiée, résumée sur l’accueil." },
 	{ icon: "ph:device-mobile", title: "Pensé pour le mobile", text: "Menu mobile plein écran avec les agences et les numéros, barre « Appeler / Devis gratuit » toujours visible en bas de l’écran." },
 	{ icon: "ph:images", title: "Images optimisées", text: "Chaque image existe en plusieurs tailles au format WebP : un téléphone télécharge une image adaptée à son écran, pas celle d’un écran de bureau." },
-	{ icon: "ph:scales", title: "Mentions légales à jour", text: "Keir comme webmaster et OVH comme hébergeur. Le numéro de l’ancienne agence est retiré." },
 ];
 
 
@@ -63,11 +62,6 @@ export const novelties = [
 // Read-only checks, no login attempt, no attack.
 export const security = {
 	rows: [
-		{
-			topic: "Accès à l’administration",
-			before: "Détenu par l’ancienne agence : l’entreprise ne peut ni mettre le site à jour, ni vérifier qui y a accès, ni couper un accès.",
-			after: "Pas d’administration en ligne. Le code appartient à l’entreprise, sur son propre dépôt GitHub.",
-		},
 		{
 			topic: "Logiciel sur le serveur",
 			before: "WordPress et PHP 8.2, dont le support de sécurité s’arrête le 31 décembre 2026. La version de PHP est annoncée dans chaque réponse du serveur.",
@@ -86,17 +80,18 @@ export const security = {
 		{
 			topic: "En-têtes de sécurité HTTP",
 			before: "Aucun des 6 en-têtes recommandés (HTTPS forcé, politique de contenu, protection contre l’affichage dans un cadre…).",
-			after: "À configurer chez OVH à la mise en ligne.",
+			after: "Les 6 en-têtes, plus une politique de contenu stricte : seuls les scripts du site peuvent s’exécuter. Fichier de configuration prêt pour OVH, testé sur les 123 pages.",
 		},
 		{
 			topic: "Services tiers",
 			before: "Google Tag Manager, Google Analytics, reCAPTCHA et Trustindex chargés sur l’accueil : du code extérieur, que l’entreprise ne contrôle pas, s’exécute sur chaque visite.",
-			after: "Aucun script tiers : si l’un de ces services est piraté, le site n’est pas touché.",
+			after: "Aucun script tiers à ce jour. Les services qui seront gardés devront être autorisés un par un dans la politique de contenu.",
 		},
 		{
 			topic: "Cookies sans consentement",
-			before: "Un cookie Google (reCAPTCHA) est déposé dès l’arrivée sur la page, avant que le visiteur ait répondu au bandeau. En France, la CNIL impose de recueillir l’accord avant tout cookie non indispensable : c’est illégal.",
-			after: "Aucun cookie déposé : aucun consentement à demander, plus de bandeau.",
+			before: "Un cookie Google (reCAPTCHA) est déposé dès l’arrivée sur la page, avant que le visiteur ait répondu au bandeau. En France, la CNIL impose de recueillir l’accord avant tout cookie non indispensable :",
+			alert: "c’est illégal.",
+			after: "Aucun cookie déposé à ce jour. Si Google Analytics ou reCAPTCHA sont conservés, leurs cookies attendront l’accord du visiteur.",
 		},
 		{
 			topic: "Numéros de téléphone",
@@ -109,7 +104,23 @@ export const security = {
 			after: "Aucune.",
 		},
 	],
-	positives: "L’ancien site avait quelques protections : extension Wordfence, page de connexion masquée, liste des comptes non publique.",
+	// Note on Wordfence, the old site's security plugin. Checked on 2026-12-08, sources below.
+	wordfence: {
+		title: "Wordfence, une protection à relativiser",
+		intro: "Le site actuel fait reposer sa sécurité sur Wordfence.",
+		facts: [
+			"Dans sa version gratuite, Wordfence reçoit les nouvelles règles de pare-feu et signatures de virus 30 jours après la version payante, de l’aveu même de l’éditeur. Pendant ce mois, une faille connue reste ouverte.",
+			"Exemple en septembre 2026 : une injection SQL dans All-in-One WP Migration (CVE-2026-19949), extension installée sur l’ancien site et sur plus de 5 millions d’autres. La règle de protection était disponible tout de suite pour les abonnés payants, et annoncée pour le 15 septembre seulement pour les autres.",
+		],
+		criticism:
+			"Un éditeur concurrent va plus loin : il affirme avoir relevé plus de 52 000 sites piratés alors que Wordfence était actif, certains déclarés sains par son analyse. Ces chiffres viennent d’un concurrent et n’ont pas été vérifiés de façon indépendante.",
+		conclusion: "Une extension de sécurité qui tourne dans WordPress ne protège que ce qu’elle voit. Le nouveau site n’en a pas besoin : il n’y a plus de WordPress à protéger.",
+		sources: [
+			{ label: "Wordfence : version gratuite et payante", href: "https://www.wordfence.com/wordfence-free-vs-premium/" },
+			{ label: "Siècle Digital, 4 septembre 2026", href: "https://siecledigital.fr/2026/09/04/une-faille-dans-un-plugin-wordpress-tres-populaire-menace-plus-de-3-millions-de-sites/" },
+			{ label: "Guardian Gaze (concurrent), 15 juillet 2026", href: "https://www.guardiangaze.com/blog/wordfence-review-2026/" },
+		],
+	},
 };
 
 // Most frequent W3C errors on the old site

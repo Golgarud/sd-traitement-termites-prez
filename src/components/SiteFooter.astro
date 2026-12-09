@@ -1,0 +1,14 @@
+---
+import Container from "./Container.astro";
+import Logo from "./Logo.astro";
+---
+
+<footer class="bg-night text-grey-300 py-10">
+  <Container class="flex flex-wrap items-center justify-between gap-6 text-sm">
+    <a href="https://keir.fr/" class="text-grey-50 flex items-center gap-4">
+      <Logo background="dark" class="h-9" />
+      <span class="sr-only">keir.fr</span>
+    </a>
+    <slot />
+  </Container>
+</footer>
