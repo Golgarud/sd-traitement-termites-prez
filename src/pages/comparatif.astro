@@ -211,6 +211,28 @@ const maxW3c = Math.max(...w3cTop.map((t) => t.count));
         </ul>
       </div>
     </div>
+
+    <div class="mt-16">
+      <div class="max-w-3xl">
+        <h3>Sur Firefox</h3>
+        <p class="mt-6 flex gap-4">
+          <Icon name="ph:browser" class="text-primary mt-0.5 size-6 shrink-0" aria-hidden="true" />
+          <span>
+            <strong>Un menu qui ne décroche plus.</strong> Sur Firefox, le menu de l’ancien site se détachait dès que l’on
+            faisait défiler la page : il restait bloqué au milieu de l’écran, par-dessus le texte, puis disparaissait.
+            Le nouveau menu reste en haut de l’écran, sur Firefox comme sur Chrome et Edge.
+          </span>
+        </p>
+      </div>
+      <Compare
+        class="reveal mt-8"
+        before="/shots/firefox-avant.webp"
+        after="/shots/firefox-apres.webp"
+        alt="accueil sur Firefox, après avoir fait défiler la page"
+        width={1440}
+        height={900}
+      />
+    </div>
   </Section>
 
   <!-- Spelling -->

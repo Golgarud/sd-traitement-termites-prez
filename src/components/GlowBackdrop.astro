@@ -6,9 +6,11 @@ interface Props {
 	/** "dark" for night surfaces, "light" for white ones. */
 	tone?: "dark" | "light";
 	withParticles?: boolean;
+	/** false: dots and particles only, for surfaces that bring their own colours. */
+	glows?: boolean;
 }
 
-const { class: className, tone = "dark", withParticles = false } = Astro.props;
+const { class: className, tone = "dark", withParticles = false, glows = true } = Astro.props;
 
 const tones = {
 	dark: {
@@ -26,6 +28,7 @@ const tones = {
 
 <!-- Decorative layer: the parent needs `relative isolate overflow-hidden`. -->
 <div class:list={['pointer-events-none absolute inset-0 -z-10', className]} aria-hidden="true">
+  {glows && <>
   <div
     class:list={[
       'absolute -top-1/4 left-1/4 size-[60%] animate-[glow-breathe_14s_ease-in-out_infinite] rounded-full blur-[120px] motion-reduce:animate-none',
@@ -40,6 +43,7 @@ const tones = {
     ]}
   >
   </div>
+  </>}
   <!-- Above the glows, otherwise the stronger mist swallows the dots. -->
   <div
     class:list={[

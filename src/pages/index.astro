@@ -1,9 +1,11 @@
 ---
 import { Icon } from "astro-icon/components";
+import clientLogo from "@/assets/sd-traitement-termites-sans-bois.png";
 import Badge from "@/components/Badge.astro";
 import { Button } from "@/components/button";
 import Container from "@/components/Container.astro";
 import GlowBackdrop from "@/components/GlowBackdrop.astro";
+import Logo from "@/components/Logo.astro";
 import Section from "@/components/Section.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
@@ -69,10 +71,22 @@ const reasons = [
 ];
 
 const steps = [
-	{ title: "Sauvegarder", text: "L’ancien site a été archivé page par page, avant qu’il ne puisse disparaître." },
-	{ title: "Reconstruire", text: "Le même contenu, les mêmes adresses, sur une base moderne et sans extension." },
-	{ title: "Vérifier", text: "Validation W3C, mesures Lighthouse, relecture complète et test des protections sur chaque page." },
-	{ title: "Mettre en ligne", text: "Après votre accord : la bascule vers le nouvel hébergement, puis de nouvelles mesures." },
+	{
+		title: "Sauvegarder",
+		text: "L’ancien site a été archivé page par page, avant qu’il ne puisse disparaître.",
+	},
+	{
+		title: "Reconstruire",
+		text: "Le même contenu, les mêmes adresses, sur une base moderne et sans extension.",
+	},
+	{
+		title: "Vérifier",
+		text: "Validation W3C, mesures Lighthouse, relecture complète et test des protections sur chaque page.",
+	},
+	{
+		title: "Mettre en ligne",
+		text: "Après votre accord : la bascule vers le nouvel hébergement, puis de nouvelles mesures.",
+	},
 ];
 ---
 
@@ -82,29 +96,24 @@ const steps = [
 >
   <SiteHeader slot="header" />
 
-  <section id="intro" class="bg-night text-grey-100 relative isolate overflow-hidden pt-36 pb-20 sm:pt-44 sm:pb-28">
-    <GlowBackdrop withParticles />
-    <Container>
-      <Badge tone="reversed">Proposition - 2026</Badge>
-      <h1 class="text-grey-50 mt-4 max-w-3xl text-[2.5rem]/tight md:text-[3.5rem]/tight">
-        Pourquoi Keir ? <span class="text-lavande">Pour reprendre la main sur votre site.</span>
-      </h1>
-      <ul class="mt-8 grid max-w-3xl gap-4 sm:grid-cols-2">
-        {
-          strengths.map((item) => (
-            <li class="reveal flex gap-4 rounded-lg border border-white/10 bg-white/5 p-5 backdrop-blur-sm">
-              <span class="bg-lavande/15 text-lavande flex size-11 shrink-0 items-center justify-center rounded-md">
-                <Icon name={item.icon} class="size-6" aria-hidden="true" />
-              </span>
-              <p>
-                <strong class="font-heading text-grey-50 block text-lg">{item.title}</strong>
-                {item.text}
-              </p>
-            </li>
-          ))
-        }
-      </ul>
-      <div class="mt-10 flex flex-wrap gap-3">
+  <!-- SD Traitement Termites red (their logo, on the left) blending into Keir purple (on the right). -->
+  <section
+    id="intro"
+    class="text-grey-100 relative isolate overflow-hidden bg-[linear-gradient(160deg,#8a0001_0%,#af0102_22%,var(--color-amethyst)_62%,var(--color-night)_100%)] pt-36 pb-20 sm:pt-44 sm:pb-28 md:bg-[linear-gradient(110deg,#8a0001_0%,#af0102_22%,var(--color-amethyst)_62%,var(--color-night)_100%)]"
+  >
+    <GlowBackdrop withParticles glows={false} />
+    <Container class="flex flex-col items-center text-center">
+      <div class="flex flex-col items-center justify-center gap-6 md:flex-row md:gap-10 lg:gap-14">
+        <span class="flex size-44 items-center justify-center rounded-full bg-white shadow-xl md:size-48 lg:size-60">
+          <img src={clientLogo.src} alt="SD Traitement Termites" width={clientLogo.width} height={clientLogo.height} class="h-[72%] w-auto" />
+        </span>
+        <Icon name="ph:x" class="text-grey-50 size-8 shrink-0 lg:size-10" aria-hidden="true" />
+        <Logo background="dark" class="h-24 w-auto md:h-28 lg:h-36" />
+      </div>
+      <div class="mt-14 flex flex-wrap justify-center gap-3">
+        <Button href="#pourquoi" variant="inverse-outline">
+          Pourquoi Keir <Icon name="ph:arrow-down" aria-hidden="true" />
+        </Button>
         <Button href="/comparatif/" variant="inverse">
           Voir le comparatif <Icon name="ph:arrow-right" aria-hidden="true" />
         </Button>
@@ -113,8 +122,28 @@ const steps = [
     </Container>
   </section>
 
-  <Section>
-    <div class="max-w-3xl">
+  <Section id="pourquoi" class="scroll-mt-20">
+    <Badge>Proposition - 2026</Badge>
+    <h1 class="mt-4 max-w-3xl text-[2.5rem]/tight md:text-[3.5rem]/tight">
+      Pourquoi Keir ? <span class="text-primary">Pour reprendre la main sur votre site.</span>
+    </h1>
+    <ul class="mt-8 grid max-w-3xl gap-4 sm:grid-cols-2">
+      {
+        strengths.map((item) => (
+          <li class="reveal flex gap-4 rounded-lg border bg-white p-5 shadow-soft">
+            <span class="bg-primary/10 text-primary flex size-11 shrink-0 items-center justify-center rounded-md">
+              <Icon name={item.icon} class="size-6" aria-hidden="true" />
+            </span>
+            <p class="text-muted-foreground">
+              <strong class="font-heading text-foreground block text-lg">{item.title}</strong>
+              {item.text}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="mt-20 max-w-3xl">
       <p class="eyebrow text-primary">Ce qui change pour vous</p>
       <h2 class="mt-2">Six raisons, chacune prouvée</h2>
       <p class="text-muted-foreground mt-4 text-lg">
